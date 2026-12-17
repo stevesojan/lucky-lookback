@@ -1,0 +1,73 @@
+E5 plateaus, EMA 5-250, 1,000,000 null / 200,000 alternative draws. Plateau = run with t >= 2; width = n_end/n_start
+
+LUCK (null)
+  linear width>=1.5: P=0.0528  P(.|max>=2)=0.832  median width|hit=3.21
+  linear width>=2: P=0.0455  P(.|max>=2)=0.717  median width|hit=3.21
+  linear width>=3: P=0.0340  P(.|max>=2)=0.536  median width|hit=3.21
+  linear width>=5: P=0.0218  P(.|max>=2)=0.343  median width|hit=3.21
+  sign   width>=1.5: P=0.0489  P(.|max>=2)=0.329  median width|hit=1.21
+  sign   width>=2: P=0.0297  P(.|max>=2)=0.200  median width|hit=1.21
+  sign   width>=3: P=0.0149  P(.|max>=2)=0.101  median width|hit=1.21
+  sign   width>=5: P=0.0063  P(.|max>=2)=0.043  median width|hit=1.21
+  tanh4  width>=1.5: P=0.0618  P(.|max>=2)=0.742  median width|hit=2.20
+  tanh4  width>=2: P=0.0473  P(.|max>=2)=0.568  median width|hit=2.20
+  tanh4  width>=3: P=0.0300  P(.|max>=2)=0.360  median width|hit=2.20
+  tanh4  width>=5: P=0.0161  P(.|max>=2)=0.193  median width|hit=2.20
+
+REAL TREND (local alternative), plateau containing hits
+  linear n*= 20 delta=2.5: median width|hit=17.86  P(width>=3|hit)=0.922
+  linear n*= 20 delta=3.0: median width|hit=26.00  P(width>=3|hit)=0.959
+  linear n*= 20 delta=3.5: median width|hit=36.00  P(width>=3|hit)=0.981
+  linear n*= 60 delta=2.5: median width|hit=17.86  P(width>=3|hit)=0.925
+  linear n*= 60 delta=3.0: median width|hit=25.00  P(width>=3|hit)=0.960
+  linear n*= 60 delta=3.5: median width|hit=35.71  P(width>=3|hit)=0.982
+  linear n*=150 delta=2.5: median width|hit=9.62  P(width>=3|hit)=0.860
+  linear n*=150 delta=3.0: median width|hit=13.16  P(width>=3|hit)=0.914
+  linear n*=150 delta=3.5: median width|hit=16.67  P(width>=3|hit)=0.955
+  sign   n*= 20 delta=2.5: median width|hit=3.42  P(width>=3|hit)=0.544
+  sign   n*= 20 delta=3.0: median width|hit=5.86  P(width>=3|hit)=0.670
+  sign   n*= 20 delta=3.5: median width|hit=10.60  P(width>=3|hit)=0.788
+  sign   n*= 60 delta=2.5: median width|hit=3.32  P(width>=3|hit)=0.531
+  sign   n*= 60 delta=3.0: median width|hit=5.73  P(width>=3|hit)=0.661
+  sign   n*= 60 delta=3.5: median width|hit=10.59  P(width>=3|hit)=0.782
+  sign   n*=150 delta=2.5: median width|hit=2.66  P(width>=3|hit)=0.463
+  sign   n*=150 delta=3.0: median width|hit=3.97  P(width>=3|hit)=0.588
+  sign   n*=150 delta=3.5: median width|hit=6.10  P(width>=3|hit)=0.709
+  tanh4  n*= 20 delta=2.5: median width|hit=9.60  P(width>=3|hit)=0.802
+  tanh4  n*= 20 delta=3.0: median width|hit=15.00  P(width>=3|hit)=0.874
+  tanh4  n*= 20 delta=3.5: median width|hit=22.73  P(width>=3|hit)=0.929
+  tanh4  n*= 60 delta=2.5: median width|hit=9.62  P(width>=3|hit)=0.805
+  tanh4  n*= 60 delta=3.0: median width|hit=15.20  P(width>=3|hit)=0.876
+  tanh4  n*= 60 delta=3.5: median width|hit=22.73  P(width>=3|hit)=0.930
+  tanh4  n*=150 delta=2.5: median width|hit=6.10  P(width>=3|hit)=0.738
+  tanh4  n*=150 delta=3.0: median width|hit=8.33  P(width>=3|hit)=0.816
+  tanh4  n*=150 delta=3.5: median width|hit=11.36  P(width>=3|hit)=0.885
+
+POWER at exact 5% (max = corrected best-lookback test)
+  linear n*= 20 delta=2.5: max 0.741  mass 0.773  avg 0.771  smooth 0.776  bonferroni 0.198
+  linear n*= 20 delta=3.0: max 0.869  mass 0.891  avg 0.890  smooth 0.893  bonferroni 0.357
+  linear n*= 20 delta=3.5: max 0.945  mass 0.957  avg 0.956  smooth 0.957  bonferroni 0.551
+  linear n*= 60 delta=2.5: max 0.740  mass 0.771  avg 0.769  smooth 0.774  bonferroni 0.199
+  linear n*= 60 delta=3.0: max 0.869  mass 0.890  avg 0.888  smooth 0.891  bonferroni 0.359
+  linear n*= 60 delta=3.5: max 0.946  mass 0.957  avg 0.956  smooth 0.957  bonferroni 0.549
+  linear n*=150 delta=2.5: max 0.728  mass 0.723  avg 0.725  smooth 0.700  bonferroni 0.193
+  linear n*=150 delta=3.0: max 0.862  mass 0.857  avg 0.858  smooth 0.836  bonferroni 0.352
+  linear n*=150 delta=3.5: max 0.942  mass 0.939  avg 0.939  smooth 0.922  bonferroni 0.540
+  sign   n*= 20 delta=2.5: max 0.621  mass 0.651  avg 0.662  smooth 0.684  bonferroni 0.203
+  sign   n*= 20 delta=3.0: max 0.762  mass 0.789  avg 0.799  smooth 0.817  bonferroni 0.334
+  sign   n*= 20 delta=3.5: max 0.868  mass 0.888  avg 0.896  smooth 0.908  bonferroni 0.489
+  sign   n*= 60 delta=2.5: max 0.634  mass 0.648  avg 0.663  smooth 0.684  bonferroni 0.212
+  sign   n*= 60 delta=3.0: max 0.773  mass 0.787  avg 0.799  smooth 0.817  bonferroni 0.345
+  sign   n*= 60 delta=3.5: max 0.878  mass 0.888  avg 0.897  smooth 0.909  bonferroni 0.507
+  sign   n*=150 delta=2.5: max 0.604  mass 0.594  avg 0.608  smooth 0.604  bonferroni 0.195
+  sign   n*=150 delta=3.0: max 0.747  mass 0.739  avg 0.752  smooth 0.746  bonferroni 0.325
+  sign   n*=150 delta=3.5: max 0.857  mass 0.851  avg 0.861  smooth 0.854  bonferroni 0.478
+  tanh4  n*= 20 delta=2.5: max 0.654  mass 0.688  avg 0.690  smooth 0.706  bonferroni 0.157
+  tanh4  n*= 20 delta=3.0: max 0.795  mass 0.824  avg 0.825  smooth 0.837  bonferroni 0.279
+  tanh4  n*= 20 delta=3.5: max 0.895  mass 0.915  avg 0.916  smooth 0.923  bonferroni 0.436
+  tanh4  n*= 60 delta=2.5: max 0.655  mass 0.688  avg 0.690  smooth 0.705  bonferroni 0.156
+  tanh4  n*= 60 delta=3.0: max 0.795  mass 0.822  avg 0.824  smooth 0.835  bonferroni 0.278
+  tanh4  n*= 60 delta=3.5: max 0.895  mass 0.913  avg 0.914  smooth 0.922  bonferroni 0.438
+  tanh4  n*=150 delta=2.5: max 0.631  mass 0.633  avg 0.639  smooth 0.627  bonferroni 0.144
+  tanh4  n*=150 delta=3.0: max 0.775  mass 0.776  avg 0.781  smooth 0.766  bonferroni 0.262
+  tanh4  n*=150 delta=3.5: max 0.881  mass 0.881  avg 0.885  smooth 0.872  bonferroni 0.418

@@ -1,0 +1,23 @@
+\section{Conclusion}\label{sec:conclusion}
+
+Sweeping a trend rule over its lookback is a search, and a search has a price.
+This paper computes that price for the Gaussian limit of the sweep, in closed form wherever the t-curve is smooth.
+For smooth position sizing the price is one number, the sweep length $L_f = c_w\sqrt{\kappa_f}\ln(\nmax/\nmin)$.
+It grows with the logarithm of the range, with the roughness of the rule family and with the steepness of the sizing curve.
+Among sizing curves that treat up- and down-trends alike, linear sizing is the cheapest choice on every grid.
+Sign sizing makes the t-curve rough, so its price grows as the grid is refined.
+For sign sizing, simulation of the limit field replaces the closed form.
+
+In a hidden-trend model, real trends leave a bell-shaped mark on the t-curve, centred on the lookback that matches their persistence.
+This shape gives the most powerful pooled tests in that model and explains when a plateau is evidence.
+
+The practical message has four parts.
+Remove the drift before testing any rule.
+Report the corrected p-value of the best lookback, not the naive one, and use its robust form when volatility clusters.
+\Cref{tab:crit} gives the bars for common sweeps.
+Prefer linear sizing when the aim is to detect a trend.
+For sign sizing, trust only results that survive the simulated correction and show a wide plateau.
+
+On Indian stocks these steps cut apparent switch-rule discoveries by a factor of three to six.
+The rules that survive did not reliably pay after costs in a short out-of-sample window.
+A one-line correction beside every backtest would make such findings visible before money is committed.

@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Corrected one-sided critical t-values for the best lookback of an EMA sweep on an integer grid. ``Formula'' is \cref{eq:tube} solved for $u$; ``sim.'' is the field simulation of Step~3b, a Monte Carlo estimate for the Gaussian limit ($4\times10^6$ draws for the dimmer, $2\times10^6$ for the switch). Monte Carlo error is about $\pm0.002$ at 5\% and $\pm0.004$ at 1\%. The switch has no closed-form bar. Bonferroni divides 5\% by the number of lookbacks $m$.}
+\label{tab:crit}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Dimmer (linear)} & \multicolumn{2}{c}{Switch (sign)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Lookbacks & $m$ & $L$ & 5\% formula / sim. & 1\% formula / sim. & 5\% sim. & 1\% sim. & Bonferroni 5\% \\
+\midrule
+5--50   &  46 & 1.151 & 1.977 / 1.974 & 2.631 / 2.630 & 2.328 & 2.961 & 3.065 \\
+10--100 &  91 & 1.151 & 1.977 / 1.975 & 2.631 / 2.630 & 2.360 & 2.987 & 3.264 \\
+20--200 & 181 & 1.151 & 1.977 / 1.973 & 2.631 / 2.630 & 2.385 & 3.016 & 3.454 \\
+5--100  &  96 & 1.498 & 2.044 / 2.040 & 2.689 / 2.688 & 2.424 & 3.041 & 3.279 \\
+20--250 & 231 & 1.263 & 2.000 / 1.997 & 2.651 / 2.650 & 2.415 & 3.040 & 3.519 \\
+10--250 & 241 & 1.609 & 2.064 / 2.058 & 2.706 / 2.705 & 2.480 & 3.096 & 3.530 \\
+5--250  & 246 & 1.956 & 2.119 / 2.114 & 2.753 / 2.752 & 2.529 & 3.136 & 3.536 \\
+10--500 & 491 & 1.956 & 2.119 / 2.111 & 2.753 / 2.749 & 2.551 & 3.156 & 3.714 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table shows both laws of \cref{sec:theory} at work.
+The dimmer bar depends only on the ratio $\nmax/\nmin$.
+Sweeps over 5--50, 10--100 and 20--200 days share the bar $1.977$, although they test 46, 91 and 181 lookbacks.
+The closed form is never below the simulated bar and exceeds it by at most $0.008$, as an upper bound should.
+The switch bar is higher and creeps up with the number of lookbacks at a fixed ratio (2.33, 2.36, 2.39), as \cref{thm:switch}(d) predicts.
+Bonferroni overshoots both by $0.7$ to $1.6$ units of t.

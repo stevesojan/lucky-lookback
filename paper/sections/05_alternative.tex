@@ -1,0 +1,107 @@
+\section{What a real trend looks like}\label{sec:alternative}
+
+A correction is only useful if it keeps the power to find real trends.
+This section models a real trend and derives the shape of the t-curve it produces.
+It is the only place where the paper uses a state-space model.
+
+\subsection{A hidden trend}\label{sec:hidden}
+
+\begin{assumption}[Hidden AR(1) trend]\label{ass:trend}
+Returns are $r_{t+1} = \mu_t + \varepsilon_{t+1}$ with a hidden drift $\mu_t = \phi\,\mu_{t-1} + \eta_t$, $\phi \in (0,1)$.
+The sequences $(\varepsilon_t)$ and $(\eta_t)$ are independent, i.i.d.\ Gaussian with mean zero, $\E\varepsilon_t^2 = \sigma^2$ and $\Var\mu_t = s_T^2$.
+The trend is weak: $s_T^2 = \delta\,\sigma^2 \sqrt{1-\phi^2}/(\phi\sqrt T)$ for a fixed $\delta > 0$.
+\end{assumption}
+
+The persistence $\phi$ sets how long trends last.
+A trend of fixed size would give power one as $T$ grows, so the scaling of $s_T^2$ keeps the problem hard.
+In the limit, $\delta$ is the mean dimmer t-stat at the trend lookback defined next; the mean switch t-stat there is $\sqrt{2/\pi}\,\delta$ (\cref{thm:trend}).
+Define the \emph{trend lookback} $n^* = (1+\phi)/(1-\phi)$, the EMA lookback whose decay equals the persistence: $\beta_{n^*} = \phi$.
+
+\begin{theorem}[The shape of a real trend]\label{thm:trend}
+Let \cref{ass:trend} hold for the EMA family, and let $f$ be continuous except at finitely many points, with polynomial growth.
+\begin{enumerate}[label=(\alph*)]
+\item For every finite set $\N$ of lookbacks, $\bigl(t_T(n)\bigr)_{n\in\N}$ converges in distribution to $\bigl(Z_f(n) + m_f(n)\bigr)_{n\in\N}$.
+  Here $Z_f$ is the null field and
+\begin{equation}\label{eq:drift}
+  m_f(n) = \delta\, \frac{\E[Z f(Z)]}{\sqrt{\E f(Z)^2}}\; \sech\Bigl(\tfrac12\ln\frac{n}{n^*}\Bigr).
+\end{equation}
+  For the dimmer the factor in front of the $\sech$ is $\delta$; for the switch it is $\sqrt{2/\pi}\,\delta$.
+\item For the dimmer the drift equals $\delta$ times the null kernel: $m(x) = \delta\, \rho(x, x^*)$ with $x^* = \ln n^*$.
+  On the full range $[\ln\nmin, \ln\nmax] \ni x^*$, the limit law of the t-curve under the trend therefore has density $\exp\bigl(\delta Z(x^*) - \delta^2/2\bigr)$ with respect to its null law.
+  On a finite grid that misses $x^*$, the density is $\exp\bigl(\delta \hat Z - \delta^2\Var(\hat Z)/2\bigr)$, where $\hat Z$ is the best linear predictor of $Z(x^*)$ from the grid values.
+\item For a known $n^*$, the t-test at $n^*$ is the most powerful test based on the dimmer t-curve.
+  For a finite weight $W$ on $(\delta, x^*)$, the test with the highest $W$-average power rejects for large values of
+\begin{equation}\label{eq:wap}
+  A_W = \int \exp\bigl(\delta\, Z(x) - \delta^2/2\bigr)\, W(\dd\delta, \dd x).
+\end{equation}
+\item At a known lookback, the switch needs $\pi/2 \approx 1.57$ times as many days as the dimmer to reach the same power.
+\end{enumerate}
+\end{theorem}
+
+The result has a simple reading.
+A sweep over lookbacks is a bank of matched filters.
+A real trend lights up the bank in a bell shape centred on $n^*$.
+The bell is exactly the null correlation curve of \cref{lem:ema}.
+So the best lookback estimates how long trends last: $\hat n \to n^*$ as the trend strengthens.
+This links back to filtering theory.
+For a weak trend the Kalman filter of \cref{ass:trend} is an EMA of returns whose decay tends to $\phi$.
+\citet{muth1960optimal} shows this for $\phi = 1$; for $\phi < 1$ it follows from the ARMA(1,1) form of the returns \citep{harvey1989forecasting}.
+The EMA rule with lookback $n^*$ is therefore the optimal weak-trend predictor, as \citet{bruder2011trend} note for trend filtering.
+
+The limit is approached slowly for persistent trends, because the trend itself adds about $\delta\sqrt{n^*/T}$ to the variance of the signal.
+At $T = 2{,}500$ and $\delta = 2.5$ the mean dimmer t-stat at $n^*$ is about 2.2 for $n^* = 20$ and 1.8 for $n^* = 150$, not 2.5.
+The power figures in \cref{sec:benchmarks} use simulated markets, so they include this effect.
+
+Parts (b)--(d) are consequences of standard results, applied to this model.
+Part (b) is the Cameron--Martin formula for Gaussian processes \citep{bogachev1998gaussian}.
+It places the hidden-trend model inside the limit experiment of \citet{andrews1994optimal}, whose weighted-average-power tests it inherits in part (c).
+Their exponential-average statistic is \cref{eq:wap} with a centred Gaussian weight on $\delta$, which suits a two-sided problem.
+Uniform weights over $x^*$ and over $\delta \in (0, D)$, with $D \to \infty$, give the one-sided form $\int e^{Z(x)^2/2}\,\Phi(Z(x))\,\dd x$ up to a constant.
+\Cref{sec:power} shows that such pooled statistics gain 2--6 points of power over the maximum when the trend sits inside the range.
+
+Part (d) is the classical efficiency of the sign test against the t-test, and it is a double penalty for the switch.
+Its t-stats are noisier at the right lookback, and its sweep pays more luck (\cref{thm:switch}).
+The switch can still be the right rule, for example when large positions are costly.
+But its evidence must clear a higher bar.
+
+\subsection{Plateaus: lucky and real}\label{sec:plateaus}
+
+Practitioners trust a ``plateau'': a wide range of lookbacks that all work.
+A plateau here is a run of consecutive lookbacks with $t \ge u$; its width is the ratio $n_{\mathrm{end}}/n_{\mathrm{start}}$.
+How much evidence does a wide plateau carry?
+
+\begin{proposition}[Plateau widths]\label{prop:plateau}
+Consider the EMA family in the coordinate $x = \ln n$.
+\begin{enumerate}[label=(\alph*)]
+\item (Luck, smooth sizing.) Let $\E f(Z) = 0$ and $\kappa_f < \infty$.
+  For the stationary null field, the mean length in $x$ of an excursion above $u$ is
+\begin{equation}\label{eq:excursion}
+  \ell_f(u) = \frac{2\pi\,\Phibar(u)\,e^{u^2/2}}{c\sqrt{\kappa_f}} = \frac{\sqrt{2\pi}}{c\sqrt{\kappa_f}\,u}\,\bigl(1+O(u^{-2})\bigr).
+\end{equation}
+  For the EMA dimmer at $u = 2$, $\ell = 2.11$, a factor of $e^{2.11} \approx 8$ in lookback.
+  This is a mean over an unbounded range; a finite range truncates long excursions.
+\item (Luck, switch.) Given an exceedance at $x_0$, the process $u\bigl(Z_{\mathrm{sgn}}(x_0 + s/(Cu^2)) - u\bigr)$ converges to $E + \sqrt2\,B(s) - |s|$.
+  Here $E$ is exponential and $B$ a two-sided Brownian motion.
+  Lucky switch plateaus therefore have width of order $1/(Cu^2)$ in $x$, and on dense grids they break into many short runs.
+\item (Real trend.) Under \cref{thm:trend} the drift $m_f$ exceeds a level $u < m_f(n^*)$ on an interval of width $4\,\arccosh\bigl(m_f(n^*)/u\bigr)$ in $x$.
+  This width is of order one, while lucky widths shrink like $1/u$ or $1/u^2$.
+\end{enumerate}
+\end{proposition}
+
+So luck makes plateaus of width of order $1/u$ for the dimmer and $1/u^2$ for the switch.
+The drift of a real trend, by contrast, stays above the level over a width of order one.
+For the dimmer at practical thresholds the two widths are similar: a wide plateau is weak evidence.
+For the switch, luck makes narrow splashes: a wide plateau is strong evidence.
+Switch runs fragment on dense grids, so the switch's plateau statistic depends on the grid.
+Its p-value must therefore come from the same grid.
+
+A run of $t \ge 2$ exists exactly when the best t-stat $M$ is at least 2.
+So a plateau is only seen after a detection, and its p-value should condition on that event.
+With $W$ the width of the widest run, the plateau p-value is
+\begin{equation}\label{eq:plateaup}
+  p_{\mathrm{plateau}} = P_0\bigl(W \ge W_{\mathrm{obs}} \bigm| M \ge 2\bigr),
+\end{equation}
+computed from the null field on the same grid.
+The joint probability $P_0(M \ge 2,\, W \ge W_{\mathrm{obs}})$ equals $p_{\mathrm{plateau}}\,P_0(M \ge 2)$, because $W \ge 1$ implies $M \ge 2$.
+\Cref{sec:plateausim} measures both cases and finds likelihood ratios of about 1.7 for the dimmer and 5.4 for the switch.
+These widths for real trends are properties of the hidden AR(1) model; other trend models give other shapes (\cref{sec:limitations}).

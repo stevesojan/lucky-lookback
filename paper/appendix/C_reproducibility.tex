@@ -1,0 +1,49 @@
+\section{Reproducibility}\label{app:repro}
+
+\begin{sloppypar}
+All code is in Python~3.13 and is public at \url{https://github.com/stevesojan/lucky-lookback}.
+The tag \texttt{qrd2027-submission} marks the version used for this paper.
+The file \texttt{requirements.txt} pins the versions of NumPy, SciPy, pandas, Matplotlib and PyArrow used for every result.
+The package \texttt{lee/} holds the kernels (\cref{lem:ema,lem:scale}, \cref{eq:macd}), the sizing map (Mehler series with 1,000 terms) and the closed forms.
+It also holds the field sampler, the robust calibration, the plateau statistics and the benchmark tests.
+Each experiment is one script in \texttt{experiments/} with fixed seeds.
+Running the scripts of \cref{tab:scripts} in order, then \texttt{figures.py}, rebuilds every table and figure.
+Run times are for a laptop with an Intel Core Ultra~7 255H (16 threads) and 23~GB of memory.
+The scripts use 12 to 14 worker processes.
+\end{sloppypar}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Experiment scripts, outputs and run times.}
+\label{tab:scripts}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Script & Content & Section & Time \\
+\midrule
+\texttt{tests/test\_reproduce.py} & regression checks of earlier numbers & -- & 1 min \\
+\texttt{verification/theorem\_checks.py} & 56 numerical checks of the theory & \ref{app:proofs} & 10 min \\
+\texttt{verification/macd\_nondegeneracy.py} & MACD gradient check & \ref{sec:macdsim} & 2 min \\
+\texttt{verification/validator/} & second, separate checks of the theory & \ref{app:proofs} & 1 h \\
+\texttt{e1\_null\_accuracy.py} & formula accuracy, grid density & \ref{sec:accuracy} & 2 min \\
+\texttt{e2\_market\_sim.py} & simulated markets, $T = 1{,}250$--$10{,}000$ & \ref{sec:finite} & 95 min \\
+\texttt{e3\_families.py} & EMA, LMA, SMA, MOM & \ref{sec:families} & 1 min \\
+\texttt{e4\_benchmarks.py} & false alarms and power of all methods & \ref{sec:benchmarks} & 2 h \\
+\texttt{e4\_analysis.py} & intervals, size-adjusted power & \ref{sec:benchmarks} & 1 min \\
+\texttt{e5\_plateaus.py} & plateaus and pooled statistics & \ref{sec:plateausim} & 8 min \\
+\texttt{e6\_nse.py} & NIFTY~50, Sensex, 162 NIFTY~200 stocks & \ref{sec:application} & 1 min \\
+\texttt{e7\_macd.py} & two-dial MACD sweep & \ref{sec:macdsim} & 1 min \\
+\texttt{e8\_critical\_values.py} & corrected bars for common sweeps & \ref{sec:steps} & 2 min \\
+\texttt{figures.py} & all figures & -- & 1 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Index data come from Yahoo Finance (tickers \texttt{\^{}NSEI} and \texttt{\^{}BSESN}).
+Stock data are Yahoo Finance daily closes of the current NIFTY~200 members, adjusted for splits and dividends.
+They were downloaded with the \texttt{yfinance} package in October 2026, using the constituent file of NSE Indices at that date.
+The script \texttt{experiments/download\_data.py} downloads both data sets again and removes the holiday dates of \cref{sec:data}.
+The prices are not redistributed.
+The file \texttt{results/E6\_manifest.csv} lists every series used, with its first and last close, number of closes, in-sample dates and largest gap.
+A fresh download can differ slightly, because Yahoo revises its dividend adjustments.

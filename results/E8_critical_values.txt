@@ -1,0 +1,11 @@
+E8 corrected critical t-values, EMA, integer grid, one-sided (exact = simulation of the closed-form kernel)
+   range    m | dimmer 5%: formula  exact | 1%: formula exact | switch 5%: grid-formula exact | 1%: exact | Bonf 5%
+  5-50     46 | 1.977 1.974 | 2.631 2.630 | 2.249 2.328 | 2.961 | 3.065   L=1.151 L_grid(lin)=1.151 L_grid(sign)=7.7
+ 10-100    91 | 1.977 1.975 | 2.631 2.630 | 2.283 2.360 | 2.987 | 3.264   L=1.151 L_grid(lin)=1.151 L_grid(sign)=10.9
+ 20-200   181 | 1.977 1.973 | 2.631 2.630 | 2.310 2.385 | 3.016 | 3.454   L=1.151 L_grid(lin)=1.151 L_grid(sign)=15.4
+  5-100    96 | 2.044 2.040 | 2.689 2.688 | 2.365 2.424 | 3.041 | 3.279   L=1.498 L_grid(lin)=1.497 L_grid(sign)=12.4
+  5-250   246 | 2.119 2.114 | 2.753 2.752 | 2.486 2.529 | 3.136 | 3.536   L=1.956 L_grid(lin)=1.956 L_grid(sign)=21.7
+ 10-250   241 | 2.064 2.058 | 2.706 2.705 | 2.427 2.480 | 3.096 | 3.530   L=1.609 L_grid(lin)=1.609 L_grid(sign)=20.2
+ 20-250   231 | 2.000 1.997 | 2.651 2.650 | 2.349 2.415 | 3.040 | 3.519   L=1.263 L_grid(lin)=1.263 L_grid(sign)=18.1
+ 10-500   491 | 2.119 2.111 | 2.753 2.749 | 2.511 2.551 | 3.156 | 3.714   L=1.956 L_grid(lin)=1.956 L_grid(sign)=30.6
+E8 done in 56s

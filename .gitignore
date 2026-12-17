@@ -1,0 +1,24 @@
+# environments and Python build files
+.venv/
+__pycache__/
+*.pyc
+
+# price data (not redistributed; see README) and large intermediate files
+data/
+results/cache/
+verification/validator/kernels.pkl
+
+# PDFs are excluded except the paper figures, which the LaTeX source needs
+*.pdf
+!results/figures/*.pdf
+
+# run logs
+results/*_log.txt
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

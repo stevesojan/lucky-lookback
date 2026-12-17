@@ -1,0 +1,32 @@
+\section{The grid-aware formula for sign sizing}\label{app:grid}
+
+This appendix gives the approximation used in Step~3a of \cref{alg:recipe} for the switch.
+It is the Poisson clumping heuristic \citep{aldous1989probability} combined with the local random-walk limit of \cref{prop:plateau}(b).
+
+Let the grid be $x_1 < \dots < x_m$ in $x = \ln n$, and let the kernel satisfy $1 - r(\Delta) \approx C|\Delta|$ with $C = 2c_w/\pi$.
+High exceedances come in clumps.
+Count a \emph{clump start} at grid point $i$ when $Z(x_i) \ge u$ and $Z(x_j) < u$ for the grid points $j < i$ of the same clump.
+The probability of a lucky maximum is then $P \approx 1 - e^{-\lambda}$, with $\lambda$ the expected number of clump starts.
+
+The first grid point always starts a clump when it exceeds $u$, which contributes $\Phibar(u)$.
+For $i \ge 2$, condition on $Z(x_i) = u + y/u$ with $y > 0$.
+Looking left, the scaled path $u\bigl(Z(x_{i-k}) - u\bigr)$ behaves like $y + S_k$, where $S_k$ is a Gaussian random walk with steps $N(-\eta_i, 2\eta_i)$ and $\eta_i = Cu^2(x_i - x_{i-1})$.
+No earlier exceedance means $\max_{k\ge1} S_k < -y$.
+The density of $Z(x_i)$ at $u + y/u$ is $(\phi(u)/u)\,e^{-y - y^2/(2u^2)}$.
+Integrating over $y$ gives
+\begin{equation}\label{eq:gridaware}
+  \lambda = \Phibar(u) + \frac{\phi(u)}{u}\sum_{i=2}^{m} q_u(\eta_i),
+\end{equation}
+with $q_u(\eta) = \E\bigl[I_u(-W_\eta)\,\mathbf 1\{W_\eta < 0\}\bigr]$.
+Here $W_\eta = \max_{k\ge1}S_k$ and
+\[
+  I_u(a) = \int_0^a e^{-y-y^2/(2u^2)}\,\dd y = u\sqrt{2\pi}\,e^{u^2/2}\bigl(\Phibar(u) - \Phibar(u + a/u)\bigr).
+\]
+As $u \to \infty$, $I_u(a) \to 1 - e^{-a}$ and $q_u(\eta) \to P(W_\eta + E < 0) = \eta H(\eta)$, with $E$ standard exponential.
+On a uniform grid, \cref{eq:gridaware} then reduces to $\Phibar(u) + C\Lambda u\,\phi(u)H(\eta)$, the leading term of \cref{thm:switch}(d).
+The finite-$u$ factor $e^{-y^2/(2u^2)}$ matters at practical thresholds, so the implementation keeps it.
+
+The code tabulates $q_u$ on 36 values of $\eta$ between $2\times10^{-4}$ and 20, using 20,000 simulated walks per value, and interpolates in $\log\eta$.
+For the integer grid 5--250 the formula under-states the exact probability by 15\% at $u = 2$ and by 4\% at $u = 3.5$ (\cref{tab:accuracy}).
+The main source of error is the backward walk.
+It uses the local spacing $\eta_i$ for every step, while integer grids have spacings that change with $n$.

@@ -1,0 +1,12 @@
+linear  u=1.5: mean excursion length 2.5946 (~se 0.026, 10181 upcrossings) vs Rice 2.5859  ratio 1.003 [13s]
+linear  u=2.0: mean excursion length 2.1011 (~se 0.032, 4310 upcrossings) vs Rice 2.1124  ratio 0.995 [13s]
+linear  u=2.5: mean excursion length 1.7703 (~se 0.047, 1397 upcrossings) vs Rice 1.7760  ratio 0.997 [13s]
+tanh2   u=1.5: mean excursion length 2.0178 (~se 0.018, 12861 upcrossings) vs Rice 2.0370  ratio 0.991 [12s]
+tanh2   u=2.0: mean excursion length 1.6519 (~se 0.023, 5292 upcrossings) vs Rice 1.6640  ratio 0.993 [12s]
+tanh2   u=2.5: mean excursion length 1.3942 (~se 0.033, 1747 upcrossings) vs Rice 1.3990  ratio 0.997 [12s]
+tanh4   u=1.5: mean excursion length 1.5924 (~se 0.012, 16367 upcrossings) vs Rice 1.5989  ratio 0.996 [11s]
+tanh4   u=2.0: mean excursion length 1.2706 (~se 0.015, 6911 upcrossings) vs Rice 1.3062  ratio 0.973 [11s]
+tanh4   u=2.5: mean excursion length 1.0705 (~se 0.023, 2156 upcrossings) vs Rice 1.0981  ratio 0.975 [11s]
+switch u=2 grid spacing 0.05: mean run length 0.2953 (30402 runs); 1/(C u^2) = 0.785; runs per unit x = 0.077
+switch u=2 grid spacing 0.01: mean run length 0.1275 (12888 runs); 1/(C u^2) = 0.785; runs per unit x = 0.164
+switch u=2 grid spacing 0.002: mean run length 0.0615 (5846 runs); 1/(C u^2) = 0.785; runs per unit x = 0.372

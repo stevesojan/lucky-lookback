@@ -1,0 +1,56 @@
+PASS  L1 kernel = 2sqrt(nm)/(n+m): max err 1.0e-14
+PASS  L1 kernel = sech(Delta/2): 
+PASS  L1 artanh(beta_n) = ln(n)/2: 
+PASS  L1 weight-sum check n=3.3,17.0: 0.737930376791
+PASS  L1 weight-sum check n=20.0,250.0: 0.523782800879
+PASS  L1 weight-sum check n=5.0,5.5: 0.998865569686
+PASS  L2 c_w^2 EMA (w=e^{-2s}) = 1/4: 0.250000
+PASS  L2 c_w^2 SMA (w=1-s) = 3/4: 0.750000
+PASS  L2 c_w^2 LMA (w=(1-s)^2) = 5/12: 0.416667
+PASS  L2 MOM kernel = sqrt(min/max) exactly: 
+PASS  L2 SMA discrete (400,800) -> continuum rho_w(ln 2): 0.88372 vs 0.88388
+PASS  T1a sum k c_k -> E f'^2/E f^2 (tanh1): series 1.1778 vs ratio 1.1778; c_0=0.0e+00; sum c_k=1.000000
+PASS  T1a sum k c_k -> E f'^2/E f^2 (tanh2): series 1.6116 vs ratio 1.6116; c_0=3.3e-33; sum c_k=1.000000
+PASS  T1a sum k c_k -> E f'^2/E f^2 (tanh4): series 2.6156 vs ratio 2.6156; c_0=0.0e+00; sum c_k=1.000000
+PASS  T1a sum k c_k -> E f'^2/E f^2 (clip1): series 1.3134 vs ratio 1.3229; c_0=4.0e-33; sum c_k=0.999997
+PASS  T1a sum k c_k -> E f'^2/E f^2 (clip0.5): series 2.0300 vs ratio 2.0685; c_0=2.8e-33; sum c_k=0.999987
+PASS  T1a odd f -> even Hermite coefficients 0: max even 3.3e-33
+PASS  T1a (1-r_f)/(D^2/8) -> kappa (tanh2): [1.61094942 1.61099977 1.61101235] vs 1.6116
+PASS  T2 R_f(rho) <= rho for rho in [0,1]: max(R_f - rho) = 4.01e-33
+PASS  T2 mean-zero non-odd f also below rho: max 9.9e-34
+PASS  T2 Slepian: P_lin(max>=u) <= P_f(max>=u) on 5-250: linear:[0.1623 0.0639 0.0196 0.0048] tanh1:[0.17   0.0668 0.0205 0.0051] clip1:[0.1748 0.0692 0.0213 0.0053] sign:[0.3222 0.1494 0.0531 0.015 ]
+PASS  T1b tube bound holds on integer grid: u=1.0: 0.3325<= 0.3475 u=2.0: 0.0636<= 0.0649 u=3.0: 0.0048<= 0.0048
+PASS  T1b tube bound holds on log40 grid: u=1.0: 0.3337<= 0.3475 u=2.0: 0.0641<= 0.0649 u=3.0: 0.0048<= 0.0048
+PASS  T1b tube bound holds on log1000 grid: u=1.0: 0.3332<= 0.3475 u=2.0: 0.0639<= 0.0649 u=3.0: 0.0048<= 0.0048
+PASS  T3a arcsine(sech) = 1 - (2/pi) gd(|D|/2): max err 1.4e-14
+PASS  T3a expansion 1 - |D|/pi + |D|^3/(24 pi): 
+PASS  T3a Sheppard arcsine MC: 
+PASS  T3c H(eta): (1/eta)P(max S_k + E < 0) vs closed form, eta=0.2: walk 0.6901 (+-0.0027) closed form 0.6924
+PASS  T3c two-sided form P(max S_k<=0)^2/eta, eta=0.2: 0.6943 vs 0.6924
+PASS  T3c H(eta): (1/eta)P(max S_k + E < 0) vs closed form, eta=0.5: walk 0.5614 (+-0.0014) closed form 0.5604
+PASS  T3c two-sided form P(max S_k<=0)^2/eta, eta=0.5: 0.5639 vs 0.5604
+PASS  T3c H(eta): (1/eta)P(max S_k + E < 0) vs closed form, eta=1.0: walk 0.4422 (+-0.0008) closed form 0.4430
+PASS  T3c two-sided form P(max S_k<=0)^2/eta, eta=1.0: 0.4433 vs 0.4430
+PASS  T3c H(eta): (1/eta)P(max S_k + E < 0) vs closed form, eta=2.0: walk 0.3203 (+-0.0004) closed form 0.3204
+PASS  T3c two-sided form P(max S_k<=0)^2/eta, eta=2.0: 0.3213 vs 0.3204
+PASS  T3c H(eta): (1/eta)P(max S_k + E < 0) vs closed form, eta=5.0: walk 0.1757 (+-0.0001) closed form 0.1758
+PASS  T3c two-sided form P(max S_k<=0)^2/eta, eta=5.0: 0.1760 vs 0.1758
+PASS  T3c H(eta) -> 1 as eta -> 0: H(1e-4)=0.9918
+PASS  T3c eta*H(eta) -> 1 as eta -> inf (Bonferroni limit): 0.99999
+PASS  T4 drift shape exact (phi=0.9, n*=19): max err 6.7e-16
+PASS  T4 drift shape exact (phi=0.95, n*=39): max err 8.9e-16
+PASS  T4 drift shape exact (phi=0.99, n*=199): max err 1.9e-15
+PASS  T4 switch drift factor sqrt(2/pi): 
+PASS  T4 MA root theta -> phi (snr=0.01): theta=0.94132
+PASS  T4 MA root theta -> phi (snr=0.001): theta=0.94906
+PASS  T4 MA root theta -> phi (snr=0.0001): theta=0.94991
+PASS  T4 Cameron-Martin LR reproduces power (delta=1.0): E LR 0.9984 (se 0.0021); power IS 0.2211 (se 0.0019) vs direct 0.2229
+PASS  T4 Cameron-Martin LR reproduces power (delta=1.5): E LR 0.9973 (se 0.0047); power IS 0.3781 (se 0.0046) vs direct 0.3815
+PASS  T4 WAP/avg power >= max (n*=20) and <= oracle: {'max': 0.739, 'wap': 0.771, 'avg': 0.77, 'oracle': 0.803}
+PASS  T4 WAP/avg power >= max (n*=150) and <= oracle: {'max': 0.728, 'wap': 0.724, 'avg': 0.725, 'oracle': 0.804}
+PASS  P5 mean ln-width of a lucky dimmer excursion at u=2: 2.112 (ratio e^w = 8.3x)
+PASS  P5 signal plateau width 4 arccosh(delta/u), delta=2.5, u=2: numeric 2.7725 vs formula 2.7726 -> ratio 16.0x
+PASS  P7(b) demeaning shift linear: sim [-0.089 -0.199 -0.313] (se [0.001 0.002 0.003]) vs pred [-0.089 -0.2   -0.316]
+PASS  P7(c) self-normalisation bias, raw dimmer (first order, 25% tolerance): sim [-0.046 -0.096 -0.147] (se [0.007 0.007 0.007]) vs pred [-0.042 -0.099 -0.158]; demeaned mean [-0.134 -0.295 -0.46 ]
+PASS  P7(b) demeaning shift sign: sim [-0.07  -0.151 -0.251] (se [0.002 0.004 0.005]) vs pred [-0.071 -0.16  -0.252]
+PASS  P7(c) no self-normalisation bias for the switch: raw mean [-0.004  0.003  0.005] (se [0.007 0.007 0.007])

@@ -1,0 +1,230 @@
+\section{The look-elsewhere cost of a sweep}\label{sec:theory}
+
+This section prices the luck of a sweep for the Gaussian limit of \cref{prop:limit}.
+The price depends on one number for smooth sizing and on the grid for the switch.
+Throughout, $x = \ln n$ is the log-lookback, $\Lambda = \ln(\nmax/\nmin)$ is the log-range, and the null field $Z_f$ is the limit in \cref{prop:limit}.
+
+\subsection{Smooth sizing: a one-number answer}\label{sec:smooth}
+
+For a sizing curve $f$ define the \emph{roughness factor}
+\begin{equation}\label{eq:kappa}
+  \kappa_f = \sum_{k\ge1} k\, c_k \in [0,\infty],
+\end{equation}
+with $c_k$ from \cref{eq:mehler}.
+It is the slope of $R_f$ at $\rho = 1$.
+For curves with a square-integrable derivative it has a direct form: $\kappa_f = \E f'(Z)^2/\E f(Z)^2$.
+The dimmer has $\kappa_f = 1$.
+\Cref{tab:sizing} lists other curves.
+
+\begin{theorem}[Smooth sizing]\label{thm:smooth}
+Let \cref{ass:null,ass:gauss} hold.
+Let the family have a stationary kernel in $x$ with $\rho(\Delta) = 1 - c^2\Delta^2/2 + o(\Delta^2)$ as $\Delta \to 0$, $\rho(\Delta) \ge 0$, and $\rho(\Delta) < 1$ for $\Delta \neq 0$.
+Let $f$ be non-constant with $\E f(Z)^2 < \infty$.
+\begin{enumerate}[label=(\alph*)]
+\item The field $Z_f$ is stationary in $x$ with covariance $r_f(\Delta) = R_f(\rho(\Delta))$, and
+  \[ 1 - r_f(\Delta) = \kappa_f\, c^2 \Delta^2/2 + o(\Delta^2). \]
+  If $f$ is absolutely continuous with $\E f'(Z)^2 < \infty$, then $\kappa_f = \E f'(Z)^2 / \E f(Z)^2$.
+\item If $\kappa_f < \infty$, then for every $u \in \R$ and every set $\N \subset [\nmin,\nmax]$ of lookbacks,
+\begin{equation}\label{eq:tube}
+  P\Bigl(\max_{n\in\N} Z_f(n) \ge u\Bigr) \;\le\; \Phibar(u) + \frac{L_f}{2\pi}\, e^{-u^2/2},
+  \qquad L_f = c\,\sqrt{\kappa_f}\;\Lambda .
+\end{equation}
+\item For the full range $\N = [\nmin,\nmax]$ the ratio of the two sides of \cref{eq:tube} tends to one as $u \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+For the dimmer, \cref{ass:null} alone suffices, because \cref{prop:limit}(a) needs no Gaussian signals.
+The bound \cref{eq:tube} is the Rice upcrossing bound of \citet{davies1977hypothesis}.
+It is also the one-dimensional tube formula \citep{hotelling1939tubes,naiman1986conservative,sun1994simultaneous}.
+The number $L_f$ is the length of the curve $x \mapsto Z_f(x)$ in the metric of its own correlations.
+This paper calls $L_f$ the \emph{sweep length}.
+For the EMA dimmer it takes the simple form
+\begin{equation}\label{eq:loglaw}
+  L = \tfrac12 \ln(\nmax/\nmin).
+\end{equation}
+A sweep over 5--250 days has $L = 1.956$.
+The price of a sweep therefore grows with the logarithm of its range, not with the number of lookbacks tried.
+Doubling the range adds $0.35$ to $L$; adding lookbacks inside the range adds nothing.
+\citet{siegmund1995testing} report the same logarithmic scaling for searches over the width of a smoothing kernel.
+\Cref{eq:loglaw} is its time-series analogue.
+
+For the dimmer the statistic and its limit process are those of the sup-LM test of \citet{andrews1996testing}.
+The bound is then Davies' bound for their kernel, and \cref{eq:loglaw} is a reparametrisation that makes it explicit: $\int \dd \pi/(1-\pi^2) = \artanh \pi$ and $\artanh\beta_n = \tfrac12\ln n$.
+The reparametrisation matters in practice, because it covers long lookbacks where $\beta_n \to 1$; Andrews and Ploberger tabulate only lookbacks up to 9 days.
+The new parts of \cref{thm:smooth} are two.
+It covers every sizing curve through the single factor $\sqrt{\kappa_f}$.
+It also states a bound that holds on any grid.
+In the limit, therefore, it never under-states the luck of a sweep.
+
+The continuum bound needs a stationary kernel.
+A cruder bound needs nothing at all.
+
+\begin{corollary}[A bound for any grid]\label{cor:grid}
+Let $\N = \{n_1 < \dots < n_m\}$ be a finite grid.
+Let $K$ be the correlation matrix of the limit vector $\bigl(Z(n_i)\bigr)_i$ of \cref{prop:limit}, for any family and any sizing. Then
+\begin{equation}\label{eq:gridbound}
+  P\Bigl(\max_{i} Z(n_i) \ge u\Bigr) \le \Phibar(u) + \frac{L_{\mathrm{grid}}}{2\pi}\,e^{-u^2/2}, \qquad L_{\mathrm{grid}} = \sum_{i=1}^{m-1} \arccos K_{i,i+1}.
+\end{equation}
+\end{corollary}
+
+The proof joins the grid points by arcs of great circles on a sphere (\cref{app:proofs}).
+For smooth sizing $L_{\mathrm{grid}} \le L_f$, and the two agree as the grid becomes dense.
+On the integer grid 5--250 the EMA dimmer has $L_{\mathrm{grid}} = 1.9556$ against $L = 1.9560$.
+For the switch, $L_{\mathrm{grid}}$ grows like the square root of the number of lookbacks.
+The bound \cref{eq:gridbound} then stays valid but becomes loose.
+
+\begin{table}[t]
+\centering
+\caption{Sizing curves, their roughness factor $\kappa_f = \E f'(Z)^2/\E f(Z)^2$ and the sweep length $L_f$ of an EMA sweep over 5--250 days. The switch has $\kappa_f = \infty$ and follows \cref{thm:switch} instead.}
+\label{tab:sizing}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& dimmer & $\tanh(z)$ & $\tanh(2z)$ & $\tanh(4z)$ & $\tanh(10z)$ & clip at 1 & clip at 0.5 \\
+\midrule
+$\kappa_f$ & 1 & 1.178 & 1.612 & 2.616 & 5.769 & 1.323 & 2.068 \\
+$L_f$ (5--250) & 1.956 & 2.123 & 2.483 & 3.164 & 4.698 & 2.250 & 2.813 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The dimmer is the cheapest sweep}\label{sec:cheapest}
+
+Steeper sizing raises $\kappa_f$ and so raises the price of a sweep.
+The next result shows that no mean-zero sizing curve is cheaper than the dimmer, at any threshold and on any grid.
+Mean zero covers every odd curve, that is, every rule that treats up- and down-trends alike.
+
+\begin{theorem}[Linear sizing minimises the look-elsewhere cost]\label{thm:cheapest}
+Let \cref{ass:null,ass:gauss} hold for a family with nonnegative weights.
+Let $f$ satisfy $\E f(Z) = 0$ and $0 < \E f(Z)^2 < \infty$.
+\begin{enumerate}[label=(\alph*)]
+\item $R_f(\rho) \le \rho$ for all $\rho \in [0,1]$. Equality at one $\rho \in (0,1)$ holds only if $f$ is linear.
+\item For every finite set $\N$ of lookbacks and every $u \in \R$,
+\begin{equation}\label{eq:slepian}
+  P\Bigl(\max_{n\in\N} Z_{\mathrm{lin}}(n) \ge u\Bigr) \;\le\; P\Bigl(\max_{n\in\N} Z_f(n) \ge u\Bigr).
+\end{equation}
+\item $\kappa_f \ge 1$, with equality only if $f$ is linear. Hence $L_f \ge L$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is the maximal-correlation property of the bivariate normal law \citep{gebelein1941statistische,lancaster1957some}.
+Part (c) is the Gaussian Poincar\'e inequality \citep{chernoff1981note}.
+Part (b) is stronger: it holds at every threshold, not only asymptotically, and needs no smoothness.
+Any nonlinear sizing makes the t-stats of nearby lookbacks less alike.
+Less alike means more independent tries, and more independent tries mean more luck.
+The ordering in \cref{eq:slepian} follows from Slepian's inequality \citep{slepian1962one}.
+The mean-zero condition matters: a long-biased dimmer, $f(z) = z + 1$, is cheaper, because its constant part is the same at every lookback.
+MACD weights are also positive, so the ordering holds for two-dial sweeps too.
+
+\subsection{The switch: a rough t-curve}\label{sec:switch}
+
+The switch is the steep limit of $\tanh(kz)$ as $k \to \infty$, and $\kappa_f = \infty$.
+Its t-curve is continuous but has no derivative, like a random walk.
+\Cref{fig:paths} shows the difference: dimmer t-curves under the null are smooth waves in $\ln n$, while switch t-curves are jagged.
+The kernel still has a closed form.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_sample_paths.pdf}
+\caption{Three simulated null t-curves over EMA lookbacks 5--250 (log scale) for the dimmer (left) and the switch (right). The dimmer curves are smooth; the switch curves are rough, so they cross any level many more times.}
+\label{fig:paths}
+\end{figure}
+
+\begin{theorem}[Sign sizing]\label{thm:switch}
+Let \cref{ass:null,ass:gauss} hold for the EMA family and let $f = \sgn$.
+\begin{enumerate}[label=(\alph*)]
+\item The null kernel is
+\begin{equation}\label{eq:gd}
+  r_{\mathrm{sgn}}(\Delta) = \tfrac{2}{\pi}\arcsin\bigl(\sech(\Delta/2)\bigr) = 1 - \tfrac{2}{\pi}\gd\bigl(|\Delta|/2\bigr)
+  = 1 - \frac{|\Delta|}{\pi} + \frac{|\Delta|^3}{24\pi} + O(\Delta^5),
+\end{equation}
+where $\gd(y) = 2\arctan(\tanh(y/2))$ is the Gudermannian function.
+For a scale family with constant $c_w$ (\cref{lem:scale}a), $1 - r_{\mathrm{sgn}}(\Delta) = C|\Delta| + o(|\Delta|)$ with $C = 2c_w/\pi$; for EMA, $C = 1/\pi$.
+\item The field has continuous paths but is not mean-square differentiable.
+  The expected number of upcrossings of any level on any interval is infinite, so the continuum bound of \cref{thm:smooth}(b) is void.
+\item On the continuum $[\nmin,\nmax]$, as $u \to \infty$,
+\begin{equation}\label{eq:pickands}
+  P\Bigl(\max_{x} Z_{\mathrm{sgn}}(x) > u\Bigr) = C\,\Lambda\, u^2\, \Phibar(u)\,\bigl(1+o(1)\bigr) = C\,\Lambda\, u\,\phi(u)\,\bigl(1+o(1)\bigr).
+\end{equation}
+\item On a grid with constant spacing $\delta$ in $x$, let $u \to \infty$ and $\delta \to 0$ with $C u^2 \delta \to \eta \in (0,\infty)$. Then
+\begin{equation}\label{eq:pickands-grid}
+  P\Bigl(\max_{\N} Z_{\mathrm{sgn}} > u\Bigr) = C\,\Lambda\, u^2\, \Phibar(u)\, H(\eta)\,\bigl(1+o(1)\bigr),
+  \quad H(\eta) = \frac1\eta \exp\Bigl(-2\sum_{k\ge1}\frac1k\,\Phibar\bigl(\sqrt{k\eta/2}\bigr)\Bigr).
+\end{equation}
+The constant $H$ falls from $1$ (as $\eta \to 0$) towards $1/\eta$ (as $\eta \to \infty$).
+\end{enumerate}
+\end{theorem}
+
+Three consequences matter in practice.
+First, the switch pays more than the dimmer: at $u = 2$ on 5--250 days the chance of a lucky $t \ge 2$ is $0.148$ against $0.064$ (\cref{sec:accuracy}).
+Second, the switch's price depends on the grid.
+The relevant scale is $\eta = C u^2 \delta$: the grid matters when $\eta$ is not small.
+On the integer grid 5--250 the spacing in $x$ is $\delta = 1/n$, so $\eta$ ranges from $0.01$ to $0.57$ at $u = 3$.
+For the dimmer the matching scale is $c\,u\,\delta \le 0.3$, so the grid barely matters.
+Third, as $\eta \to \infty$ the grid points become independent and $H(\eta)\,\eta \to 1$: Bonferroni becomes exact.
+So for coarse grids and extreme thresholds the switch approaches the Bonferroni count.
+The dimmer gets there only when $c\,u\,\delta \gg 1$, that is $u \gg 2n$ on the integer grid, which never happens in practice.
+Conversely, $H$ approaches $1$ only slowly as the grid becomes dense, like $1 - 0.82\sqrt{\eta}$, so the grid matters even at small spacings.
+\Cref{eq:pickands-grid} with a local spacing per grid point gives the grid-aware approximation of \cref{app:grid}.
+That approximation under-states the switch's luck at practical thresholds, so decisions should use the field simulation (Step 3b of \cref{alg:recipe}).
+
+\Cref{eq:pickands} is Pickands' theorem with index $\alpha = 1$ \citep{pickands1969upcrossing}.
+Part (d) applies the dense-grid version of Pickands' lemma \citep{husler1990extreme,piterbarg1996asymptotic,piterbarg2004discrete}.
+Its constant is the discrete Pickands constant, whose closed form for $\alpha = 1$ is known \citep{siegmund1985sequential,kabluchko2014limiting,debicki2015queues}.
+\Cref{app:proofs} gives a short derivation.
+
+\subsection{How many independent tries is a sweep?}\label{sec:neff}
+
+Practitioners often ask for the ``effective number of independent trials'' of a sweep.
+The Deflated Sharpe Ratio needs this number as an input \citep{bailey2014deflated}.
+Define it by matching the tail of the maximum:
+\begin{equation}\label{eq:neff}
+  N_{\mathrm{eff}}(u) = P\Bigl(\max_{\N} Z_f \ge u\Bigr) \big/ \Phibar(u).
+\end{equation}
+
+\begin{corollary}[The number of tries depends on the threshold]\label{cor:neff}
+Under the conditions of \cref{thm:smooth}, $N_{\mathrm{eff}}(u) \le 1 + L_f\,\phi(u)/\bigl(\sqrt{2\pi}\,\Phibar(u)\bigr) = 1 + L_f\,u/\sqrt{2\pi}\,\bigl(1+O(u^{-2})\bigr)$, with asymptotic equality on the continuum.
+Under \cref{thm:switch}(c), $N_{\mathrm{eff}}(u) \sim C\Lambda u^2$ on the continuum.
+\end{corollary}
+
+So a sweep has no single number of independent tries.
+For the EMA dimmer over 5--250 days the simulated value rises from 2.8 at $u = 2$ to 3.9 at $u = 3.5$.
+For the switch it rises from 6.5 to 13.5 on the integer grid.
+Any method that plugs in one fixed $N$ is right at one threshold at most.
+Estimators of an effective count, such as that of \citet{li2005adjusting}, give a useful single number, but the same limit applies to them.
+Note also that $N_{\mathrm{eff}}(u)$ is a tail-equivalent count at one threshold.
+The Deflated Sharpe Ratio uses its $N$ differently, through the expected maximum of $N$ independent Sharpe ratios.
+So $N_{\mathrm{eff}}(u)$ is not a drop-in input for that formula.
+These facts explain why the Deflated Sharpe Ratio with $N = 246$ is far too strict in \cref{sec:benchmarks}.
+
+\subsection{Two-dial sweeps}\label{sec:macd}
+
+Many rules have two lookbacks.
+The moving-average convergence--divergence (MACD) rule compares a fast EMA with a slow EMA: $\mathrm{EMA}_t(n_f) - \mathrm{EMA}_t(n_s)$ with $n_f < n_s$.
+Its return weights are $\theta_j = \beta_{s}^{j+1} - \beta_{f}^{j+1} > 0$.
+With $g(a,b) = ab/(1-ab)$, the inner product of two settings is
+\begin{equation}\label{eq:macd}
+  \langle\theta(f,s),\theta(f',s')\rangle = g(\beta_s,\beta_{s'}) - g(\beta_s,\beta_{f'}) - g(\beta_f,\beta_{s'}) + g(\beta_f,\beta_{f'}),
+\end{equation}
+so the null kernel is again in closed form.
+
+\begin{proposition}[Two-dial sweeps]\label{prop:macd}
+Let \cref{ass:null} hold.
+Let $D$ be a compact convex polygon of settings in the coordinates $(\ln n_f, \ln n_s)$ that stays away from the diagonal $n_f = n_s$.
+Let $Z$ be the dimmer null field on $D$.
+Assume that its gradient satisfies the regularity conditions of \citet[Assumption~2.1]{taylor2005validity}; in particular, the metric $g$ below is positive definite on $D$.
+Then $Z$ is smooth, and as $u \to \infty$
+\begin{equation}\label{eq:gkf}
+  P\Bigl(\max_{D} Z \ge u\Bigr) = \Phibar(u) + \frac{\mathcal L_1}{2\pi}\,e^{-u^2/2} + \frac{\mathcal L_2\, u}{(2\pi)^{3/2}}\,e^{-u^2/2} + o\bigl(e^{-\alpha u^2/2}\bigr)
+\end{equation}
+for some $\alpha > 1$.
+Here $\mathcal L_2$ is the area of $D$ and $\mathcal L_1$ is half its boundary length, both measured in the metric $g_{ij}(\mathbf{x}) = \partial^2\rho(\mathbf{x},\mathbf{y})/\partial x_i\,\partial y_j\big|_{\mathbf{y}=\mathbf{x}}$.
+\end{proposition}
+
+The right side of \cref{eq:gkf} is the expected Euler characteristic of the set where $Z \ge u$ \citep{adler2007random}.
+Its accuracy is the result of \citet{taylor2005validity}.
+Convex polygons meet their conditions on the domain.
+The MACD kernel meets their condition that correlation one occurs only on the diagonal.
+The gradient condition is the one assumption that needs checking; \cref{sec:macdsim} checks it numerically for a common MACD domain.
+For a non-convex domain the first term becomes $\chi(D)\,\Phibar(u)$ and local convexity must be checked.
+\Cref{eq:gkf} is an approximation, not a bound, but its error vanishes faster than every term it keeps.
+\Cref{sec:macdsim} computes $\mathcal L_1$ and $\mathcal L_2$ for a common MACD grid and checks the formula.

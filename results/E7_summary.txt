@@ -1,0 +1,5 @@
+E7 MACD two-dial sweep. Induced-metric area L2 = 0.417, boundary length = 4.120 (L1 = 2.060)
+  fine-log  2405 pts linear u=2.5: sim 0.0232 GKF 0.0235 (+1.4%)  u=3.0: sim 0.0055 GKF 0.0059 (+6.3%)  u=3.5: sim 0.0012 GKF 0.0012 (-0.9%)  [5% crit 2.176]
+  integer   2363 pts linear u=2.5: sim 0.0234 GKF 0.0235 (+0.7%)  u=3.0: sim 0.0058 GKF 0.0059 (+0.6%)  u=3.5: sim 0.0012 GKF 0.0012 (+0.0%)  [5% crit 2.181]
+  integer   2363 pts sign   u=2.5: sim 0.0860  u=3.0: sim 0.0260  u=3.5: sim 0.0058  [5% crit 2.743]
+E7 done in 59s

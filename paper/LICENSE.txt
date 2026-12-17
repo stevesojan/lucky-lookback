@@ -1,0 +1,4 @@
+Copyright (c) 2026 Steve Sojan. All rights reserved.
+
+The MIT License in the repository root covers the code and the numerical results. It does not cover the text of the
+paper (this folder) or its figures (results/figures/).

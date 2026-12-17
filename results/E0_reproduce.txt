@@ -1,0 +1,20 @@
+PASS  EMA kernel vs 2sqrt(nm)/(n+m): 0.00000  (expected 0.00000 .. 0.00000)
+PASS  sizing ratio tanh1: 1.17781  (expected 1.17600 .. 1.18000)
+PASS  sizing ratio tanh2: 1.61162  (expected 1.61000 .. 1.61400)
+PASS  sizing ratio tanh4: 2.61563  (expected 2.61400 .. 2.61800)
+PASS  sizing ratio tanh10: 5.76911  (expected 5.76700 .. 5.77100)
+PASS  sizing ratio clip1: 1.32288  (expected 1.32100 .. 1.32500)
+PASS  sizing ratio clip0.5: 2.06847  (expected 2.06600 .. 2.07000)
+PASS  EMA L_grid (5-250) vs 0.5 ln 50 = 1.956: 1.95560  (expected 1.90000 .. 1.96000)
+PASS  LMA continuum speed: 0.64550  (expected 0.30000 .. 2.00000)
+PASS  field P(max>=2) linear: 0.06337  (expected 0.06168 .. 0.06668)
+PASS  field P(max>=2) sign: 0.14816  (expected 0.14622 .. 0.15122)
+  field sims 0.9s
+PASS  tube formula u=2: 0.06488  (expected 0.06480 .. 0.06500)
+PASS  switch formula u=2: 0.15721  (expected 0.15710 .. 0.15730)
+PASS  grid-aware switch u=3 (sim 0.0147): 0.01388  (expected 0.01250 .. 0.01500)
+PASS  market gauss P(max>=2) dimmer (prev 0.0536): 0.05700  (expected 0.04000 .. 0.06800)
+PASS  market gauss P(max>=2) switch (prev 0.1387): 0.13750  (expected 0.11500 .. 0.16500)
+  market sims 29.8s
+PASS  bootstrap counts sum: 2500.00000  (expected 2500.00000 .. 2500.00000)
+ALL PASS

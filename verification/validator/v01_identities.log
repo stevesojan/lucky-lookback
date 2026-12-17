@@ -1,0 +1,65 @@
+OK   lem:ema all four forms agree (200 random real n,m in (1,2001], 40 digits): max diff 3.2e-38
+OK   lem:scale c_w^2 EMA = 1/4: 0.25000000000000
+OK   lem:scale c_w^2 SMA = 3/4 (c = sqrt3/2 = 0.866): 0.75000000000000
+OK   lem:scale c_w^2 LMA = 5/12 (c = 0.6455): 0.41666666666667 c=0.6455
+OK   lem:scale(a) (1-rho_w(D))/(D^2/2) -> c_w^2 for SMA at D=1e-3: 0.749500 vs 0.750000
+OK   lem:scale(a) (1-rho_w(D))/(D^2/2) -> c_w^2 for LMA at D=1e-3: 0.416666 vs 0.416667
+OK   lem:scale(a) (1-rho_w(D))/(D^2/2) -> c_w^2 for EMA at D=1e-3: 0.250000 vs 0.250000
+OK   lem:scale EMA profile gives sech(D/2): 
+OK   lem:scale discrete SMA corr(n,2n) vs continuum 0.8839: n=5: 0.8652, n=10: 0.8760, n=20: 0.8803, n=50: 0.8825, n=200: 0.8835
+OK   lem:scale discrete LMA corr(n,2n) vs continuum 0.9133: n=5: 0.9100, n=10: 0.9125, n=20: 0.9131, n=50: 0.9133, n=200: 0.9133
+OK   lem:scale(b) w=(1-s/2)1[0,1): (1-rho)/|D| at D=0.001: 0.214446 vs J^2 s0/(2 int w^2) = 0.214286 (=3/14)
+OK   lem:scale(b) w=(1-s/2)1[0,1): (1-rho)/|D| at D=-0.001: 0.214446 vs J^2 s0/(2 int w^2) = 0.214286 (=3/14)
+OK   lem:scale(b) w=(1-s/2)1[0,1): (1-rho)/|D| at D=0.0001: 0.214302 vs J^2 s0/(2 int w^2) = 0.214286 (=3/14)
+OK   lem:scale(b) exact closed form e^{-D/2}(9/7-(2/7)e^{-D}): 
+OK   lem:scale(b) w=e^-s with jump x2 at s0=1: slope at D=0.0001: 0.096268 vs 0.096255
+OK   lem:scale(b) w=e^-s with jump x2 at s0=1: slope at D=-0.0001: 0.096268 vs 0.096255
+OK   lem:scale(b) extension to 2 jumps is additive (sum J_i^2 s_i): 0.299988 vs 0.300000
+OK   lem:scale MOM kernel = sqrt(min/max) = e^{-|D|/2} exactly: 
+OK   tab:sizing kappa tanh1: 1.1778 (paper 1.178); L_f = 2.123
+OK   tab:sizing kappa tanh2: 1.6116 (paper 1.612); L_f = 2.483
+OK   tab:sizing kappa tanh4: 2.6156 (paper 2.616); L_f = 3.163
+OK   tab:sizing kappa tanh10: 5.7691 (paper 5.769); L_f = 4.698
+OK   tab:sizing kappa clip1: 1.3229 (paper 1.323); L_f = 2.250
+OK   tab:sizing kappa clip0.5: 2.0684 (paper 2.068); L_f = 2.813
+OK   closed form kappa clip1.0: 1.32289
+OK   closed form kappa clip0.5: 2.06843
+OK   tab:sizing L (5-250) dimmer = 0.5 ln 50: 1.95601; doubling adds 0.5 ln2 = 0.3466
+OK   gd(y) = 2 arctan tanh(y/2) = arctan sinh y = arccos sech y: 
+OK   (2/pi)arcsin sech(D/2) series error at D=0.1: err -8.28e-09, D^5/(240 pi)*? ~ 1.0e-05
+OK   (2/pi)arcsin sech(D/2) series error at D=0.03: err -2.01e-11, D^5/(240 pi)*? ~ 2.4e-08
+OK   next term of r_sgn series is -D^5/(384 pi) (gd y^5/24 term, y=D/2): resid/D^5 = [-0.00082653 -0.00082833 -0.00082878], -1/(384pi) = -8.289e-04
+OK   C = 2 c_w/pi for SMA at D=0.01: 0.54950 vs 0.55133
+OK   C = 2 c_w/pi for SMA at D=0.001: 0.55115 vs 0.55133
+OK   Pickands(alpha=2, C=lam2/2, H2=1/sqrt(pi)) ~ Rice  (ratio at u=5): ratio 0.9640 (-> 1 as u->inf: u Phibar/phi = 0.9640)
+OK   prop:plateau(a) EMA dimmer mean excursion length at u=2: 2.1124, exp = 8.27
+OK   prop:plateau(c) width 4 arccosh(m/u), m=2.5, u=2.0: 2.77258 vs 2.77259 (ratio n_end/n_start = 16.0x)
+OK   prop:plateau(c) width 4 arccosh(m/u), m=3.0, u=2.0: 3.84968 vs 3.84969 (ratio n_end/n_start = 47.0x)
+OK   prop:plateau(c) width 4 arccosh(m/u), m=4.0, u=3.0: 3.18146 vs 3.18146 (ratio n_end/n_start = 24.1x)
+OK   NOTE main check P5 prints 2 arccosh (half-width) = 1.386 -> 4.0x; full width is 2.773 -> 16x: 
+OK   Mills phi/Phibar vs u + 1/u at u=2.0: 2.37322 vs 2.50000 (diff -1.27e-01, u^-3 = 1.2e-01)
+OK   Mills phi/Phibar vs u + 1/u at u=3.0: 3.28310 vs 3.33333 (diff -5.02e-02, u^-3 = 3.7e-02)
+OK   Mills phi/Phibar vs u + 1/u at u=5.0: 5.18650 vs 5.20000 (diff -1.35e-02, u^-3 = 8.0e-03)
+OK   Mills phi/Phibar vs u + 1/u at u=10.0: 10.09809 vs 10.10000 (diff -1.91e-03, u^-3 = 1.0e-03)
+OK   thm:trend(b) x* between integer-step-10 grid points: E_0 exp(d Zhat - d^2/2) = exp(d^2 (Var Zhat - 1)/2): Var Zhat = 1.00000000, factor 1.000000 (analytic; plain MC is useless here)
+OK   thm:trend(b) coarse grid {5,20,80,250}, x*=ln 40: Var Zhat = 0.9961; wrong normaliser off by factor exp(d^2(1-Var)/2) = 1.012 at delta=2.5
+OK   int_0^inf e^(dz-d^2/2) dd = sqrt(2pi) e^(z^2/2) Phi(z) at z=-1.0: 
+OK   int_0^inf e^(dz-d^2/2) dd = sqrt(2pi) e^(z^2/2) Phi(z) at z=0.5: 
+OK   int_0^inf e^(dz-d^2/2) dd = sqrt(2pi) e^(z^2/2) Phi(z) at z=2.0: 
+OK   Exp-LM form with N(0,c) weight at z=0.3: 
+OK   Exp-LM form with N(0,c) weight at z=2.2: 
+OK   thm:trend(d) E|Z| = sqrt(2/pi); (dimmer/switch drift)^2 = pi/2: 1.57080 = 1.57080
+OK   prop:drift EMA ||theta||_1/||theta||_2 = sqrt(n) at n=5: 2.2360679775
+OK   prop:drift EMA ||theta||_1/||theta||_2 = sqrt(n) at n=20: 4.4721359550
+OK   prop:drift EMA ||theta||_1/||theta||_2 = sqrt(n) at n=250: 15.8113883008
+OK   prop:drift bias factor E f'/sqrt(E f^2) for tanh1: 0.96461
+OK   prop:drift bias factor E f'/sqrt(E f^2) for tanh2: 0.91524
+OK   prop:drift bias factor E f'/sqrt(E f^2) for clip1: 0.95033
+OK   prop:drift bias factor sign: 2 phi(0) = sqrt(2/pi): 0.797885
+OK   tab:crit formula 5-50: L=1.151 u5=1.9768 u1=2.6313 (paper 1.977, 2.631)
+OK   tab:crit formula 5-100: L=1.498 u5=2.0439 u1=2.6889 (paper 2.044, 2.689)
+OK   tab:crit formula 20-250: L=1.263 u5=1.9996 u1=2.6509 (paper 2.0, 2.651)
+OK   tab:crit formula 5-250: L=1.956 u5=2.1192 u1=2.7527 (paper 2.119, 2.753)
+OK   cor:grid L_grid 5-250: dimmer vs L, switch: dimmer 1.95560 vs L 1.95601; switch L_grid 21.679
+OK   cor:grid L_grid 5-50: dimmer vs L, switch: dimmer 1.15088 vs L 1.15129; switch L_grid 7.728
+OK   cor:grid L_grid 10-500: dimmer vs L, switch: dimmer 1.95591 vs L 1.95601; switch L_grid 30.648

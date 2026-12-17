@@ -1,0 +1,333 @@
+\section{Proofs}\label{app:proofs}
+
+Notation follows \cref{sec:setup,sec:theory}. $\gamma$ denotes the standard Gaussian measure on $\R$ and $L^2(\gamma)$ the functions with $\E f(Z)^2 < \infty$. Every numerical identity below is also checked in \texttt{verification/theorem\_checks.py} (56 checks, all passing). A second set of checks, written separately from the main code, is in \texttt{verification/validator/}.
+
+\subsection[Proof: null limit]{Proof of \cref{prop:limit} (null limit)}
+
+Fix $\N = \{n_1,\dots,n_K\}$. The series \cref{eq:signal} converges in $L^2$ because $\theta(n) \in \ell^2$ and the returns are uncorrelated with variance $\sigma^2$; hence $s_t(n)$ and $x_t(n)$ are $\F_t$-measurable.
+Let $\xi_{t+1} = \bigl(x_t(n_k)\, r_{t+1}\bigr)_{k \le K}$.
+By \cref{ass:null}(ii), $\E[\xi_{t+1} \mid \F_t] = x_t\, \E[r_{t+1} \mid \F_t] = 0$, so $(\xi_t)$ is a vector martingale difference sequence.
+By \cref{ass:null}(iii), $\E[\xi_{t+1}\xi_{t+1}^\top] = \E\bigl[x_t x_t^\top\, \E(r_{t+1}^2 \mid \F_t)\bigr] = \sigma^2 Q$ with $Q_{kl} = \E[x_t(n_k)\, x_t(n_l)]$, which is finite by assumption.
+The vector $\xi_{t+1}$ is a fixed measurable function of $(r_{t+1}, r_t, \dots)$, so it is strictly stationary and ergodic.
+For any $\lambda \in \R^K$, $\lambda^\top \xi_t$ is a stationary ergodic martingale difference sequence with finite variance.
+The central limit theorem of \citet{billingsley1961lindeberg} gives $T^{-1/2}\sum_t \lambda^\top\xi_t \Rightarrow N(0, \sigma^2\lambda^\top Q\lambda)$.
+The Cram\'er--Wold device gives $T^{-1/2}\sum_t \xi_t \Rightarrow N(0, \sigma^2 Q)$.
+By the ergodic theorem, $\bar\pi(n_k) \to 0$ and $T^{-1}\sum_t \pi_t(n_k)^2 \to \sigma^2 Q_{kk}$ almost surely, so $\hat\sigma_\pi(n_k)^2 \to \sigma^2 Q_{kk} > 0$.
+Slutsky's lemma gives the joint limit with correlation $Q_{kl}/\sqrt{Q_{kk}Q_{ll}}$, which is \cref{eq:kernel}.
+The maximum is a continuous function of the vector, so $M_T \Rightarrow \max_\N Z$.
+Without \cref{ass:null}(iii) the same steps apply with $\E[\xi_{t+1}\xi_{t+1}^\top] = \Omega$, $\Omega_{kl} = \E[x_t(n_k)\,x_t(n_l)\,r_{t+1}^2]$, and $\hat\sigma_\pi(n_k)^2 \to \Omega_{kk}$; this gives \cref{rem:hetero}.
+The ergodic theorem also gives $\hat\Omega \to \Omega$ almost surely.
+
+(a) For $a < b$, $\E[r_a r_b] = \E[r_a\, \E(r_b \mid \F_{b-1})] = 0$, and $\E r_a^2 = \sigma^2$. Hence $\E[s_t(n)s_t(m)] = \sigma^2\langle\theta(n),\theta(m)\rangle$; $L^2$ convergence justifies the exchange of sum and expectation. Dividing by the standard deviations gives $\rho(n,m)$. No distributional assumption beyond \cref{ass:null} enters.
+
+(b) Let $S = s_t(n)/\sigma_s(n)$ and $S' = s_t(m)/\sigma_s(m)$.
+Under \cref{ass:gauss}, $(S,S')$ is standard bivariate Gaussian with correlation $\rho = \rho(n,m)$.
+Expand $f = \sum_k a_k\, He_k/\sqrt{k!}$ in $L^2(\gamma)$, with $a_k = \E[f(Z)He_k(Z)]/\sqrt{k!}$.
+Then $\sum_k a_k^2 = \E f(Z)^2$.
+Mehler's formula \citep{nourdin2012normal} gives $\E[f(S) f(S')] = \sum_k a_k^2\, \rho^k$, an absolutely convergent series for $|\rho| \le 1$.
+Dividing by $\E f(Z)^2$ gives $R_f(\rho)$ with $c_k = a_k^2/\sum_j a_j^2 \ge 0$ and $\sum_k c_k = 1$.
+For $f = \sgn$, $\E[\sgn S\,\sgn S'] = 4P(S>0,S'>0) - 1 = (2/\pi)\arcsin\rho$ \citep{sheppard1899application}. \qed
+
+\begin{remark}
+In practice $\sigma_s(n)$ is estimated. The dimmer and the switch are invariant to this scale. For other curves the limit is unchanged when $f$ is continuously differentiable with $\E[Zf'(Z)]^2 < \infty$ and the scale estimate is $\sqrt T$-consistent.
+The error term is then $(\sigma/\hat\sigma - 1)\,T^{-1/2}\sum_t S_t f'(S_t)\, r_{t+1} = O_p(T^{-1/2})$.
+\end{remark}
+
+\subsection[Proof: EMA kernel]{Proof of \cref{lem:ema} (EMA kernel)}
+
+With $\theta_j(n) = \beta_n^{j+1}$, $\langle\theta(n),\theta(m)\rangle = \sum_{j\ge0}(\beta_n\beta_m)^{j+1} = \beta_n\beta_m/(1-\beta_n\beta_m)$ and $\|\theta(n)\|_2^2 = \beta_n^2/(1-\beta_n^2)$.
+The ratio is $\sqrt{(1-\beta_n^2)(1-\beta_m^2)}/(1-\beta_n\beta_m)$.
+With $\beta_n = (n-1)/(n+1)$: $1-\beta_n^2 = 4n/(n+1)^2$ and $1-\beta_n\beta_m = 2(n+m)/\bigl((n+1)(m+1)\bigr)$, which gives $2\sqrt{nm}/(n+m)$.
+Put $q = \sqrt{m/n}$: $2\sqrt{nm}/(n+m) = 2/(q+q^{-1}) = \sech(\ln q)$.
+Next, $\artanh\beta_n = \frac12\ln\frac{1+\beta_n}{1-\beta_n} = \frac12\ln n$.
+Finally, for $a = \tanh A$ and $b = \tanh B$, $\cosh(A-B) = \cosh A\cosh B\,(1-ab)$ and $\cosh A = (1-a^2)^{-1/2}$, so $\sech(A-B) = \sqrt{(1-a^2)(1-b^2)}/(1-ab)$. \qed
+
+\subsection[Proof: scale families]{Proof of \cref{lem:scale} (scale families)}
+
+The regularity conditions of the lemma cover every family in \cref{tab:families}.
+Under them, Riemann sums give
+\[
+  n^{-1}\sum_j w(j/n)\,w(j/m) \to \int_0^\infty w(s)\,w(sn/m)\,\dd s, \qquad n^{-1}\|\theta(n)\|_2^2 \to \|w\|^2,
+\]
+which gives \cref{eq:rhow} with $n/m = e^{-\Delta}$.
+
+Define $(U_\Delta w)(s) = e^{-\Delta/2}w(se^{-\Delta})$.
+The change of variables $s \mapsto se^{\Delta}$ shows that $U_\Delta$ is unitary on $L^2(0,\infty)$, and $\{U_\Delta\}$ is a strongly continuous group.
+Then $\rho_w(\Delta) = \langle w, U_\Delta w\rangle/\|w\|^2$ and, because $\|U_\Delta w\| = \|w\|$,
+\begin{equation}\label{eq:unitary}
+  1 - \rho_w(\Delta) = \|U_\Delta w - w\|^2 / (2\|w\|^2).
+\end{equation}
+(a) Let $w$ be absolutely continuous with $w, sw' \in L^2$.
+Then $w$ lies in the domain of the generator $Aw = -(w/2 + sw')$, and $U_\Delta w - w = \int_0^\Delta U_\tau Aw\,\dd\tau$.
+Strong continuity gives $(U_\Delta w - w)/\Delta \to Aw$ in $L^2$, so $\|U_\Delta w - w\|^2 = \Delta^2\|Aw\|^2 + o(\Delta^2)$.
+Hence $c_w^2 = \|Aw\|^2/\|w\|^2$, which is \cref{eq:cw}.
+
+(b) Write $w = v + J h$ with $h = -\mathbf 1_{[0,s_0)}$, so that $v$ is continuous at $s_0$ and satisfies (a).
+A direct computation gives $\langle h, U_\Delta h\rangle = s_0 e^{-|\Delta|/2}$, so $\|U_\Delta h - h\|^2 = 2s_0(1-e^{-|\Delta|/2}) = s_0|\Delta| + O(\Delta^2)$.
+Also $\|U_\Delta v - v\| = O(|\Delta|)$, so the cross term is $O(|\Delta|^{3/2})$ by Cauchy--Schwarz.
+Hence $\|U_\Delta w - w\|^2 = J^2 s_0|\Delta| + o(|\Delta|)$, and \cref{eq:unitary} gives the claim.
+For momentum, $w = \mathbf 1_{[0,1)}$ is the case $v = 0$, $J = -1$, $s_0 = 1$.
+Its discrete kernel $\sqrt{\min(n,m)/\max(n,m)}$ is exact at every integer lookback.
+With several jumps the cross terms between jumps are $o(|\Delta|)$, so their contributions add.
+For EMA, $\beta_n^{j} = \bigl((1-1/n)/(1+1/n)\bigr)^{j} \to e^{-2s}$ at $j = sn$, and $\rho_w(\Delta) = \sech(\Delta/2)$, which agrees with \cref{lem:ema}. \qed
+
+\subsection[Proof: smooth sizing]{Proof of \cref{thm:smooth} (smooth sizing)}
+
+(a) Stationarity holds because $r_f(x,y) = R_f(\rho(x-y))$.
+For $\rho \in [0,1)$,
+\[
+  \frac{1-R_f(\rho)}{1-\rho} = \sum_{k\ge1} c_k\,(1 + \rho + \dots + \rho^{k-1}).
+\]
+Each term is non-decreasing in $\rho$ and tends to $k c_k$ as $\rho \uparrow 1$.
+By monotone convergence the sum tends to $\kappa_f \in [0,\infty]$.
+For $\Delta \ne 0$, $\rho(\Delta) \in [0,1)$ and $(1-\rho(\Delta))/(\Delta^2/2) \to c^2$.
+The product gives $(1-r_f(\Delta))/(\Delta^2/2) \to \kappa_f c^2$.
+
+For the derivative form, let $f$ be absolutely continuous with $f' \in L^2(\gamma)$.
+Gaussian integration by parts gives $\E[f'(Z)He_{k-1}(Z)] = \E[f(Z)He_k(Z)]$ for $k \ge 1$ \citep{nourdin2012normal}.
+So the Hermite coefficients of $f'$ are $b_{k-1} = \E[f He_k]/\sqrt{(k-1)!} = \sqrt k\, a_k$, and Parseval gives $\E f'(Z)^2 = \sum_k k\,a_k^2$.
+Dividing by $\E f(Z)^2 = \sum_k a_k^2$ gives $\kappa_f = \E f'^2/\E f^2$.
+
+(b) Let $\lambda_2 = \kappa_f c^2 < \infty$.
+The covariance $r_f(\Delta) = 1 - \lambda_2\Delta^2/2 + o(\Delta^2)$ implies that the spectral measure of $Z_f$ has second moment $\lambda_2$ \citep{cramer1967stationary}.
+Moreover $\E(Z_f(x)-Z_f(y))^2 \le K|x-y|^2$ near the diagonal, so $Z_f$ has a version with continuous paths.
+Count crossings on dyadic grids, which needs no differentiability of paths.
+Let $[a,b]$ have length $\Lambda$ and put $h_k = 2^{-k}\Lambda$.
+Let $N_k(v)$ be the number of $j$ with $Z_f(a+(j-1)h_k) < v \le Z_f(a+jh_k)$.
+Refining the grid never lowers $N_k(v)$, and $\E N_k(v)$ increases to the Rice value
+\[
+  \E\, N_\infty(v) = \frac{\Lambda\sqrt{\lambda_2}}{2\pi}\, e^{-v^2/2}
+\]
+for every stationary Gaussian process with continuous paths \citep{cramer1967stationary,leadbetter1983extremes}.
+For the zero level this is the result of \citet{ito1964expected} and \citet{ylvisaker1965expected}.
+Take $v < u' < u$, and suppose $\max_{[a,b]} Z_f \ge u$ and $Z_f(a) < v$.
+Path continuity gives a dyadic point with $Z_f > u'$, so $N_k(v) \ge 1$ for all large $k$.
+Hence $P(\max_{[a,b]} Z_f \ge u) \le \Phibar(v) + \E N_\infty(v)$.
+Letting $v \uparrow u$ gives \cref{eq:tube} with $L_f = \Lambda\sqrt{\lambda_2} = c\sqrt{\kappa_f}\,\Lambda$.
+This is the one-sided Gaussian bound of \citet{davies1977hypothesis}.
+For any $\N \subset [\nmin,\nmax]$ the maximum over $\N$ is at most the maximum over the interval.
+
+(c) Since $f$ is non-constant, some $c_k > 0$ with $k \ge 1$, so $R_f(\rho) < 1$ for $\rho \in [0,1)$.
+With $\rho(\Delta) < 1$ this gives $r_f(\Delta) < 1$ for $\Delta \ne 0$.
+Pickands' theorem with $\alpha = 2$, $C = \lambda_2/2$ and $H_2 = \pi^{-1/2}$ \citep{pickands1969upcrossing,piterbarg1996asymptotic} gives
+$P(\max_{[0,\Lambda]} Z_f > u) \sim \Lambda\,C^{1/2} H_2\, u\,\Phibar(u) \sim \Lambda\sqrt{\lambda_2}\,e^{-u^2/2}/(2\pi)$.
+The right side of \cref{eq:tube} has the same leading term because $\Phibar(u) = o(e^{-u^2/2})$. \qed
+
+\subsection[Proof: a bound for any grid]{Proof of \cref{cor:grid} (a bound for any grid)}
+
+Write $K = V^\top V$ with unit columns $v_1,\dots,v_m$, so that $Z(n_i) = v_i^\top \xi$ for a standard Gaussian vector $\xi$.
+Join $v_i$ to $v_{i+1}$ by the shorter great-circle arc on the unit sphere; this arc has length $\arccos K_{i,i+1}$.
+The concatenated curve $v(\tau)$ is continuous and piecewise smooth with total length $L_{\mathrm{grid}}$.
+The process $Y(\tau) = v(\tau)^\top\xi$ has unit variance and piecewise smooth paths with speed $|v'(\tau)|$.
+The crossing argument of \cref{thm:smooth}(b), applied piece by piece, gives the bound
+\[
+  P\Bigl(\max_\tau Y \ge u\Bigr) \le \Phibar(u) + L_{\mathrm{grid}}\,e^{-u^2/2}/(2\pi),
+\]
+as in \citet{naiman1986conservative}.
+The grid values are values of $Y$, so their maximum is no larger. \qed
+
+\subsection[Proof: the dimmer is the cheapest]{Proof of \cref{thm:cheapest} (the dimmer is the cheapest)}
+
+(a) $\E f(Z) = 0$ gives $c_0 = 0$. For $\rho \in [0,1]$ and $k \ge 1$, $\rho^k \le \rho$, so $R_f(\rho) = \sum_{k\ge1}c_k\rho^k \le \rho\sum_k c_k = \rho$.
+Suppose equality holds at some $\rho \in (0,1)$.
+Then $\sum_{k\ge2}c_k(\rho-\rho^k) = 0$ with every $\rho - \rho^k > 0$, so $c_k = 0$ for $k \ge 2$.
+Hence $f$ is a multiple of $He_1(z) = z$.
+
+(b) Nonnegative weights give $\rho(n,m) \ge 0$.
+By (a) the covariances then satisfy $\rho(n,m) \ge R_f(\rho(n,m))$ for all pairs, with unit variances on both sides.
+Slepian's inequality \citep{slepian1962one} gives $P(\max_\N Z_{\mathrm{lin}} < u) \ge P(\max_\N Z_f < u)$ for every $u$, which is \cref{eq:slepian}.
+
+(c) $\kappa_f = \sum_{k\ge1}kc_k \ge \sum_{k\ge1}c_k = 1$, with equality if and only if $c_k = 0$ for $k \ge 2$. \qed
+
+\subsection[Proof: sign sizing]{Proof of \cref{thm:switch} (sign sizing)}
+
+(a) By \cref{prop:limit}(b) and \cref{lem:ema}, $r_{\mathrm{sgn}}(\Delta) = (2/\pi)\arcsin(\sech(\Delta/2))$.
+For $y \ge 0$, $\arcsin(\sech y) = \pi/2 - \arccos(\sech y)$.
+The Gudermannian $\gd(y) = \arctan(\sinh y)$ takes values in $[0,\pi/2)$.
+It satisfies $\cos\gd(y) = (1+\sinh^2 y)^{-1/2} = \sech y$, so $\arccos(\sech y) = \gd(y)$.
+The identity $\gd(y) = 2\arctan(\tanh(y/2))$ and the series $\gd(y) = y - y^3/6 + O(y^5)$ are standard.
+For a general family, $1 - (2/\pi)\arcsin\rho = (2/\pi)\arccos\rho$.
+As $\rho\uparrow1$, $\arccos\rho = \sqrt{2(1-\rho)}\,\bigl(1+O(1-\rho)\bigr)$.
+With $1-\rho(\Delta) \sim c_w^2\Delta^2/2$ this gives $1 - r_{\mathrm{sgn}}(\Delta) \sim (2c_w/\pi)|\Delta|$.
+
+(b) $\E(Z(x+h)-Z(x))^2/h^2 = 2(1-r(h))/h^2 \to \infty$, so the field is not mean-square differentiable and its spectral second moment is infinite.
+Since $\E(Z(x)-Z(y))^2 \le 2C'|x-y|$, Gaussian moment bounds and the Kolmogorov--Chentsov theorem give continuous paths.
+The dyadic crossing counts of the proof of \cref{thm:smooth}(b) increase to the Rice value, which is $+\infty$ when $\lambda_2 = \infty$ \citep{cramer1967stationary,leadbetter1983extremes}.
+
+(c) The kernel satisfies $r(\Delta) = 1 - C|\Delta| + o(|\Delta|)$ and $r(\Delta) < 1$ for $\Delta \ne 0$.
+Pickands' theorem with $\alpha = 1$ and $H_1 = 1$ gives $P(\max_{[0,\Lambda]}Z > u) \sim \Lambda\,C\,u^2\,\Phibar(u)$, and $u\Phibar(u) \sim \phi(u)$.
+
+(d) Consider a grid of spacing $\delta$ with $C^{1/\alpha}u^{2/\alpha}\delta \to \eta$.
+The discrete version of Pickands' lemma \citep{husler1990extreme,piterbarg1996asymptotic,piterbarg2004discrete} replaces $H_\alpha$ by the discrete Pickands constant
+\[
+  H_\alpha(\eta) = \lim_{S\to\infty}\frac1S\,\E\exp\Bigl(\max_{0\le k\le S/\eta}\bigl(\sqrt2\,B_\alpha(k\eta) - (k\eta)^\alpha\bigr)\Bigr),
+\]
+where $B_\alpha$ is fractional Brownian motion with Hurst index $\alpha/2$.
+For $\alpha = 1$, $B_1$ is Brownian motion and the increments of $\sqrt2 B(k\eta) - k\eta$ are i.i.d.\ $N(-\eta, 2\eta)$.
+Let $W(t) = \sqrt2 B_\alpha(t) - |t|^\alpha$ for $t \in \R$.
+\citet{dieker2014asymptotic} show that $H_\alpha(\eta) = \eta^{-1}P\bigl(\sup_{k\in\mathbb Z} W(k\eta) = 0\bigr)$; see also \citet{debicki2017generalized}.
+For $\alpha = 1$ the two sides of $W$ are independent.
+On the grid each side is a Gaussian random walk $S_k$ with steps $N(-\eta, 2\eta)$.
+Since $W(0) = 0$, this gives $H_1(\eta) = \eta^{-1}P\bigl(\max_{k\ge1}S_k \le 0\bigr)^2$.
+Sparre Andersen's theorem \citep{feller1971introduction} gives $P(\max_{k\ge1}S_k \le 0) = \exp\bigl(-\sum_{k\ge1}k^{-1}P(S_k > 0)\bigr)$.
+Here $P(S_k > 0) = \Phibar(\sqrt{k\eta/2})$.
+This is the closed form in \cref{eq:pickands-grid}.
+It equals Siegmund's function $\nu(\sqrt{2\eta})$ \citep{siegmund1985sequential} and appears in \citet{kabluchko2014limiting} and \citet{debicki2015queues}.
+\citet{bisewski2025speed} study how fast it approaches one.
+An equivalent form is $H_1(\eta) = \eta^{-1}P(\max_{k\ge1}S_k + E < 0)$ with $E$ standard exponential, the form used in \cref{app:grid}.
+Three independent simulations of the walk confirm the closed form to three or four digits for $\eta$ between $0.05$ and $20$.
+The asymptotics in $u$ are approached slowly.
+On a window of length $\ln 50$ with $\eta = 0.5$, the exact probability exceeds the leading term of \cref{eq:pickands-grid} by 31\% at $u = 3$ and by 7\% at $u = 7$.
+As $\eta \to 0$, $H_1(\eta) \to H_1 = 1$.
+As $\eta \to \infty$, $P(S_k>0) \to 0$ exponentially fast in $\eta$, so $\eta H_1(\eta) \to 1$. \qed
+
+\subsection[Proof: effective number of trials]{Proof of \cref{cor:neff}}
+
+Divide \cref{eq:tube} by $\Phibar(u)$ and use the Mills ratio $\phi(u)/\Phibar(u) = u + u^{-1} + O(u^{-3})$.
+\Cref{thm:smooth}(c) gives the asymptotic equality. For the switch divide \cref{eq:pickands} by $\Phibar(u)$. \qed
+
+\subsection[Proof: two-dial sweeps]{Proof of \cref{prop:macd} (two-dial sweeps)}
+
+On the domain the decays satisfy $0 < \beta_f < \beta_s < 1$, with both bounded away from $1$.
+So \cref{eq:macd} is a real-analytic function of $(\ln n_f, \ln n_s)$ and of its primed copy, and so is the correlation.
+The null field (\cref{prop:limit}(a)) therefore has a version with $C^2$ paths \citep{adler2007random}.
+It has unit variance and induced metric $g_{ij} = \Cov(\partial_i Z, \partial_j Z) = \partial^2\rho(\mathbf x,\mathbf y)/\partial x_i\partial y_j|_{\mathbf y = \mathbf x}$.
+The Gaussian kinematic formula \citep{adler2007random} gives the expected Euler characteristic of $\{Z \ge u\}$ as $\sum_{j=0}^{2}\mathcal L_j(D)\,\rho_j(u)$.
+Here $\rho_0 = \Phibar$, $\rho_1(u) = e^{-u^2/2}/(2\pi)$ and $\rho_2(u) = u\,e^{-u^2/2}/(2\pi)^{3/2}$.
+The Lipschitz--Killing curvatures in the metric $g$ are $\mathcal L_0 = \chi(D) = 1$, $\mathcal L_1 = $ half the boundary length and $\mathcal L_2 = $ the area.
+\citet{taylor2005validity} show that the difference between $P(\max_D Z \ge u)$ and this expectation is $o(e^{-\alpha u^2/2})$ for some $\alpha > 1$.
+Their conditions are a $C^2$ field, convex support cones at every point of $D$, a regular gradient, and correlation one only on the diagonal.
+A convex polygon has convex support cones.
+Correlation one occurs only on the diagonal because distinct MACD settings have non-proportional weights.
+The gradient condition is an assumption of the proposition.
+\Cref{sec:macdsim} checks it numerically on a common domain (\texttt{verification/macd\_nondegeneracy.py}).
+There the metric $g$ is positive definite, and the gradient and Hessian are jointly non-degenerate.
+The value, gradient and Hessian taken together are degenerate.
+The reason is that the weights are a function of $n_s$ minus a function of $n_f$, so their mixed derivative vanishes.
+This ties the mixed second derivative of $Z$ linearly to $Z$ and its gradient.
+Whether this matters for the conditions of \citet{taylor2005validity} is not settled here.
+The formula agrees with simulation to within 1\% (\cref{tab:macd}). \qed
+
+\subsection[Proof: shape of a real trend]{Proof of \cref{thm:trend} (shape of a real trend)}
+
+(a) Write $r_{t+1} = \varepsilon_{t+1} + \mu_t$ and split the signal as $s_t = s_t^\varepsilon + s_t^\mu$.
+Here $s_t^\varepsilon = \sum_j\beta^{j+1}\varepsilon_{t-j}$ and $s_t^\mu = \sum_j\beta^{j+1}\mu_{t-j-1}$.
+Since $\Var s_t^\mu = O(s_T^2) \to 0$, the positions satisfy $x_t - f(s_t^\varepsilon/\sigma_s) \to 0$ in $L^2$.
+For the switch this uses the bounded density of $s^\varepsilon$ at zero.
+The numerator of the t-stat is $T^{-1/2}\sum_t x_t\varepsilon_{t+1} + T^{-1/2}\sum_t x_t\mu_t$.
+The law of the data depends on $T$ through $s_T$.
+So split the first sum as $T^{-1/2}\sum_t f(s_t^\varepsilon/\sigma_s^\varepsilon)\varepsilon_{t+1}$ plus a remainder.
+The main part is a stationary martingale difference sequence that does not depend on $T$, so \cref{prop:limit} applies to it.
+The remainder has $L^2$ norm at most $\sigma\,\|x_t - f(s_t^\varepsilon/\sigma_s^\varepsilon)\|_{L^2} \to 0$.
+The second sum equals $\sqrt T\,\E[x_t\mu_t] + o_p(1)$.
+Its variance is at most $s_T^2$ times a constant that depends on $\beta$ and $\phi$ only.
+With $S = s_t/\sigma_s$, the pair $(S,\mu_t)$ is jointly Gaussian, so $\E[\mu_t\mid S] = \Cov(S,\mu_t)\,S$.
+Hence $\E[f(S)\mu_t] = \Cov(S,\mu_t)\,\E[Zf(Z)]$.
+Because $\varepsilon$ is independent of $\mu$ and $\E[\mu_{t-j-1}\mu_t] = s_T^2\phi^{j+1}$,
+\[
+  \Cov(s_t,\mu_t) = s_T^2\sum_{j\ge0}(\beta\phi)^{j+1} = s_T^2\,\frac{\beta\phi}{1-\beta\phi},
+  \qquad \sigma_s^2 = \sigma^2\frac{\beta^2}{1-\beta^2}\bigl(1+O(s_T^2)\bigr).
+\]
+The denominator satisfies $\hat\sigma_\pi^2 \to \sigma^2\E f(Z)^2$.
+Collecting terms, the drift of $t_T(n)$ is
+\[
+  \sqrt T\,\frac{s_T^2}{\sigma^2}\,\frac{\phi\sqrt{1-\beta^2}}{1-\beta\phi}\,\frac{\E[Zf(Z)]}{\sqrt{\E f(Z)^2}} + o(1)
+  = \delta\,\frac{\sqrt{(1-\beta^2)(1-\phi^2)}}{1-\beta\phi}\,\frac{\E[Zf(Z)]}{\sqrt{\E f(Z)^2}} + o(1),
+\]
+using $s_T^2 = \delta\sigma^2\sqrt{1-\phi^2}/(\phi\sqrt T)$.
+The middle factor is $\rho(n,n^*)$ with $\beta_{n^*} = \phi$, which equals $\sech(\frac12\ln(n/n^*))$ by \cref{lem:ema}.
+For the dimmer, $\E[Zf(Z)] = \E f^2 = 1$; for the switch, $\E|Z| = \sqrt{2/\pi}$ and $\E f^2 = 1$.
+For the dimmer only second moments enter, so Gaussianity is not needed in this part.
+
+(b) The drift of the dimmer field is $m(x) = \delta\rho(x,x^*)$, the kernel section at $x^*$.
+Let $\N \ni x^*$ be a finite set with correlation matrix $K$.
+The vector $m = \delta Ke_{x^*}$ lies in the range of $K$.
+On that range the density of $N(m,K)$ with respect to $N(0,K)$ is $\exp(m^\top K^+ Z - m^\top K^+ m/2)$.
+Since $KK^+$ fixes the range, this equals $\exp(\delta Z(x^*) - \delta^2/2)$.
+These densities are consistent across $\N$, which gives the statement for the field; this is the Cameron--Martin theorem.
+If $x^* \notin \N$, the same computation gives $\exp(\delta\hat Z - \delta^2\Var(\hat Z)/2)$ with $\hat Z = \E[Z(x^*)\mid Z_\N]$.
+
+(c) For a simple alternative the likelihood ratio $\exp(\delta Z(x^*)-\delta^2/2)$ is increasing in $Z(x^*)$.
+The Neyman--Pearson lemma therefore gives the most powerful test, and it is the same for every $\delta > 0$.
+For a finite weight $W$, the $W$-average power of a test $\varphi$ is
+\[
+  \int\E_{\delta,x}[\varphi]\,\dd W = \E_0\Bigl[\varphi\int \exp\bigl(\delta Z(x)-\delta^2/2\bigr)\,\dd W\Bigr].
+\]
+The Neyman--Pearson lemma applied to the mixture gives \cref{eq:wap}.
+Let $W$ be uniform in $\delta$ on $(0,D)$ and let $D\to\infty$.
+Then $\int_0^\infty e^{\delta z-\delta^2/2}\dd\delta = \sqrt{2\pi}\,e^{z^2/2}\Phi(z)$ gives the one-sided form quoted after the theorem.
+
+(d) At $n = n^*$ the dimmer drift is $\delta$ and the switch drift is $\sqrt{2/\pi}\,\delta$, both with unit-variance noise.
+Since $\delta \propto \sqrt T$ at a fixed trend variance, matching the switch to the dimmer needs $T_{\mathrm{sgn}}/T_{\mathrm{lin}} = \pi/2$. \qed
+
+\subsection[Proof: plateaus]{Proof of \cref{prop:plateau} (plateaus)}
+
+(a) With $\E f(Z) = 0$ the kernel tends to zero at large lags, so the field is ergodic.
+For a stationary ergodic process, the mean length of an excursion above $u$ is a ratio \citep{cramer1967stationary}.
+It is the expected time above $u$ per unit length, divided by the expected number of upcrossings per unit length.
+These are $\Phibar(u)$ and $\sqrt{\lambda_2}\,e^{-u^2/2}/(2\pi)$ with $\sqrt{\lambda_2} = c\sqrt{\kappa_f}$.
+The expansion follows from $\Phibar(u)\,e^{u^2/2} = (u\sqrt{2\pi})^{-1}(1 + O(u^{-2}))$.
+
+(b) Condition on $Z(x_0) = u + w/u$.
+The field at $x_0 + s/(Cu^2)$ then has mean $r(s/(Cu^2))(u + w/u)$ and variance $1 - r(s/(Cu^2))^2$.
+With $r(t) = 1 - C|t| + o(t)$, the scaled process $u(\cdot - u)$ has mean $w - |s| + o(1)$ and variance $2|s| + o(1)$.
+Its increments are independent in the limit.
+The overshoot $w$, given $Z(x_0) > u$, has density proportional to $e^{-w}(1+o(1))$.
+This is the standard tangent-process limit behind Pickands' lemma \citep{piterbarg1996asymptotic}.
+The excursion of $E + \sqrt2B(s) - |s|$ that contains $s = 0$ has a finite random length.
+So the lucky run has length $O_P(1/(Cu^2))$ in $x$.
+Brownian paths cross a level infinitely often near each crossing, so on a dense grid the run breaks into short pieces.
+
+(c) Since $m_f(x) = m_f(x^*)\,\sech\bigl((x-x^*)/2\bigr)$, the drift exceeds $u$ exactly when
+\[
+  \cosh\bigl((x-x^*)/2\bigr) \le m_f(x^*)/u, \quad\text{that is,}\quad |x - x^*| \le 2\arccosh\bigl(m_f(x^*)/u\bigr). \qquad\qed
+\]
+
+\subsection[Proof: drift and demeaning]{Proof of \cref{prop:drift} (drift and demeaning)}
+
+(a) Let $S = (s_t - \E s_t)/\sigma_s$; then $x_t = f(S + a_n)$ because $\E s_t = \mu\|\theta\|_1$ and $\sigma_s = \sigma\|\theta\|_2$.
+Since $x_t$ is $\F_t$-measurable, $\E[x_t r_{t+1}] = \mu\,\E f(Z+a_n)$ and $\E[x_t^2r_{t+1}^2] = (\sigma^2+\mu^2)\E f(Z+a_n)^2$.
+For nonlinear $f$ this step uses \cref{ass:gauss}.
+By the ergodic theorem, almost surely,
+\[
+  \bar\pi \to \mu\,\E f(Z+a_n), \qquad \hat\sigma_\pi^2 \to (\sigma^2+\mu^2)\E f(Z+a_n)^2 - \mu^2\bigl(\E f(Z+a_n)\bigr)^2.
+\]
+Hence $t_T(n)/\sqrt T$ converges to $(\mu/\sigma)\,g_f(a_n)\bigl(1+O(\mu^2/\sigma^2)\bigr)$.
+For odd non-decreasing $f$ and $\mu > 0$, $g_f(a_n) > 0$, so $t_T(n)$ grows like $\sqrt T$ and $P(M_T \ge u) \to 1$.
+
+(b) Write $\bar e$ for the sample mean and $A = \|\theta\|_1$.
+The demeaned position is $\tilde x_t = f(S_t - \bar e A/\sigma_s)$ and the demeaned profit is $\tilde x_t(e_{t+1} - \bar e)$.
+Since $\bar e = O_p(T^{-1/2})$ and $A/\sigma_s = O(\sqrt{\nmax})$, the perturbation of positions is $O_p(\sqrt{\nmax/T})$.
+It vanishes, so the limit of \cref{prop:limit} follows.
+For the bias, expand $\tilde x_t = f(S_t) - f'(S_t)\,\bar eA/\sigma_s + \dots$, with $f'$ in the distributional sense for the switch.
+Then $\E[\tilde x_t e_{t+1}] \approx -(A/\sigma_s)\E f'(Z)\,\E[\bar e\,e_{t+1}] = -(A/\sigma_s)\E f'(Z)\,\sigma^2/T$.
+Gaussian integration by parts gives $\E[\bar e f(S_t)] = (A\sigma^2/(T\sigma_s))\E f'(Z)$.
+This cancels the term $\E[\bar e^2]A\E f'(Z)/\sigma_s$, so $\E[\bar e\,\bar{\tilde x}] = o(\sqrt{\nmax}/T)$.
+Demeaning therefore shifts the mean of the numerator by $-\sigma\,\E f'(Z)\,(A\sigma/\sigma_s)/\sqrt T$ to first order.
+The denominator tends to $\sigma\sqrt{\E f^2}$.
+Since $A\sigma/\sigma_s = \|\theta\|_1/\|\theta\|_2$, this is \cref{eq:bias}.
+For EMA, $\|\theta\|_1 = (n-1)/2$ and $\|\theta\|_2 = (n-1)/(2\sqrt n)$, so the ratio is $\sqrt n$.
+The dimmer has $\E f' = 1$ and the switch $\E f' = 2\phi(0) = \sqrt{2/\pi}$.
+
+(c) Write the t-stat as $N/D$ with $N = T^{-1/2}\sum_t \pi_{t+1}$ and $D^2 = T^{-1}\sum_t\pi_{t+1}^2$.
+Let $\sigma_\pi^2 = \sigma^2\E f^2$.
+A first-order expansion of $1/D$ around $1/\sigma_\pi$ gives $\E[N/D] \approx \E N/\sigma_\pi - \Cov(N, D^2)/(2\sigma_\pi^3)$.
+Let $w_j = \theta_j/\|\theta\|_2$.
+For $s > t$, Gaussian integration by parts in $e_{t+1}$ gives
+\[
+  \E[\pi_{t+1}\pi_{s+1}^2] = 2\sigma^3 w_{s-t-1}\,\E\bigl[f(S_t)\,(ff')(S_s)\bigr],
+\]
+and all other pairs contribute nothing.
+Hence
+\[
+  \E\, t_T(n) \approx -\frac{1}{\sqrt T}\sum_{h\ge1} w_{h-1}\,\frac{\E[f(S_0)\,(ff')(S_h)]}{(\E f^2)^{3/2}}.
+\]
+For the EMA dimmer, $ff'(z) = z$ and $\E[S_0S_h] = \beta^h$, so the sum is $\beta/\sqrt{1-\beta^2} = (n-1)/(2\sqrt n)$.
+This gives $-\tfrac12\sqrt{n/T}$ to first order.
+For the switch, $ff' = 0$ almost everywhere, so the term vanishes; this matches $|\pi_{t+1}| = |e_{t+1}|$, which makes $D$ independent of the positions.
+
+Simulation confirms both parts ($T = 2{,}500$, Gaussian returns, 20,000 paths, $n = 20, 100, 250$).
+The demeaning shift is $-0.089$, $-0.199$, $-0.313$ for the dimmer and $-0.070$, $-0.151$, $-0.251$ for the switch.
+\Cref{eq:bias} gives $-0.089$, $-0.200$, $-0.316$ and $-0.071$, $-0.160$, $-0.252$.
+The mean raw dimmer t-stat is $-0.046$, $-0.096$, $-0.147$ (standard error $0.007$), against $-0.042$, $-0.099$, $-0.158$ from part (c).
+The mean demeaned dimmer t-stat is $-0.134$, $-0.295$, $-0.460$. \qed

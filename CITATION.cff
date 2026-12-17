@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "How Lucky Is the Best Lookback? Closed-Form Look-Elsewhere Corrections for Trading-Rule Parameter Sweeps"
+type: software
+authors:
+  - family-names: Sojan
+    given-names: Steve
+    email: stevesojan9@gmail.com
+license: MIT
+repository-code: "https://github.com/stevesojan/lucky-lookback"
+date-released: "2026-12-18"
+keywords:
+  - backtest overfitting
+  - data snooping
+  - look-elsewhere effect
+  - moving-average rules
+  - Gaussian processes
+  - trend following

@@ -1,0 +1,26 @@
+\begin{abstract}
+\noindent
+Traders and researchers often sweep a trend rule over many lookbacks and report the best one.
+The best lookback looks good even when markets have no trend.
+Standard corrections misjudge this luck.
+Bonferroni is far too strict.
+The Deflated Sharpe Ratio needs a count of independent trials, and no single count fits every threshold.
+This paper prices the luck of a sweep through its large-sample limit.
+Under the null of no predictability, the t-statistics at a fixed set of lookbacks converge to a Gaussian process.
+The process is stationary in the logarithm of the lookback, with correlations in closed form.
+For smooth position sizing, the limiting chance of a lucky best t-statistic above $u$ is at most $\Phibar(u) + L\,e^{-u^2/2}/(2\pi)$.
+The sweep length $L$ grows with the logarithm of the lookback range and with the steepness of the sizing curve.
+Among symmetric sizing curves, linear sizing is the cheapest sweep on every grid.
+Sign sizing makes the t-curve rough, so its luck depends on the grid and is computed by simulating the limit process.
+A hidden-trend model shows that real trends produce a bell-shaped t-curve, which yields optimal pooled tests and a theory of plateaus.
+Simulations confirm the bound to within 1.5\% for linear sizing.
+In simulated Gaussian and GARCH markets with drift removed, the simulated correction keeps false alarms below 5\%.
+A robust variant handles volatility clustering.
+At matched false-alarm rates it has equal or higher power than two bootstrap tests.
+The Deflated Sharpe Ratio with an effective trial count is competitive, and better for slow trends.
+Across 162 Indian stocks, the correction cuts the share with an apparently significant switch rule from 31.5\% to 9.3\%.
+Out of sample, the surviving rules did not pay reliably after costs.
+
+\medskip
+\noindent\textbf{Keywords:} backtest overfitting; data snooping; look-elsewhere effect; moving-average rules; Gaussian processes; trend following.
+\end{abstract}

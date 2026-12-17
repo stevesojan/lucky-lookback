@@ -1,0 +1,39 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Data snooping in trading rules.}
+\citet{brock1992simple} test moving-average rules on a century of Dow Jones data.
+\citet{lo1990data} show how searching over many specifications biases tests.
+\citet{sullivan1999data} apply White's Reality Check to 7,846 technical rules and find that the best rule's apparent edge largely disappears.
+\citet{white2000reality}, \citet{hansen2005test}, \citet{romano2005stepwise} and \citet{hsu2010testing} develop bootstrap tests for the best of many forecasts.
+\citet{bajgrowicz2012technical} control the false discovery rate across rules and add transaction costs.
+\citet{harvey2016cross} raise the bar for factor discoveries.
+\citet{bailey2014deflated} deflate the best Sharpe ratio for the number of trials, and \citet{bailey2017probability} estimate the probability of backtest overfitting.
+These methods treat the candidate rules as a generic set.
+None uses the structure of a lookback sweep, and none gives a closed form for it.
+
+\paragraph{Parameters present only under the alternative.}
+Without a trend the lookback has no meaning, so it is a nuisance parameter that exists only under the alternative.
+\citet{davies1977hypothesis,davies1987hypothesis} bound the tail of the maximum test statistic by counting upcrossings.
+\citet{andrews1993tests} develops sup-type tests, and \citet{andrews1994optimal} derive optimal exponential-average tests.
+\citet{andrews1995admissibility} show that the sup-type likelihood ratio test is admissible, and \citet{hansen1996inference} simulates such null distributions.
+\citet{andrews1996testing} test white noise against ARMA(1,1); their sup-LM statistic is the square of the dimmer t-stat maximised over lookbacks.
+They compute critical values by simulation for autoregressive parameters up to $0.8$, that is, EMA lookbacks up to 9 days.
+In particle physics the same issue is called the look-elsewhere effect; \citet{gross2010trial} use Davies' bound to price it.
+This paper makes Davies' bound explicit for any range of lookbacks.
+It also extends the bound to the one-sided trading version, to all sizing curves, and to grids.
+
+\paragraph{Geometry of Gaussian extremes.}
+The tube formula of \citet{hotelling1939tubes}, \citet{naiman1986conservative}, \citet{sun1993tail} and \citet{sun1994simultaneous} and the upcrossing count of \citet{rice1944mathematical} price smooth Gaussian maxima.
+\citet{siegmund1995testing} and \citet{worsley1996unified} use the expected Euler characteristic to search over location and scale in images; the scale enters through its logarithm.
+\citet{adler2007random} give the general Gaussian kinematic formula and \citet{taylor2005validity} prove its accuracy.
+\citet{pickands1969upcrossing} treats rough processes.
+\citet{husler1990extreme}, \citet{piterbarg1996asymptotic,piterbarg2004discrete}, \citet{dieker2014asymptotic} and \citet{debicki2017generalized} treat discrete grids.
+This paper is, to the author's knowledge, the first to map trading-rule sweeps onto this theory.
+
+\paragraph{Analytics of trend rules.}
+\citet{acar1997theoretical} derive the return distribution of moving-average rules under Markovian returns.
+\citet{zakamulin2020trend} express moving-average and momentum rules as weighted sums of past returns and compute their correlations from the weights.
+\citet{hong2015time} link time-series momentum profits to return autocorrelation.
+\citet{muth1960optimal} and \citet{bruder2011trend} connect exponential smoothing with optimal filtering of a hidden trend.
+\citet{wu2024design} search for parameter plateaus with particle swarm optimisation but do not test them.
+This paper uses the weight representation and the filtering view, and adds the distribution of the maximum over a sweep.

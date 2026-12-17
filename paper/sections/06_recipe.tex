@@ -1,0 +1,81 @@
+\section{A practical recipe}\label{sec:recipe}
+
+This section turns the theory into three steps that fit in any backtest report.
+It also treats the one data issue that breaks every method: drift.
+
+\subsection{Drift must be removed}\label{sec:drift}
+
+Equity indices rise over time, so \cref{ass:null} fails for raw returns.
+A rising market makes every trend rule look good, because trend rules are long more often than short in a rising market.
+
+\begin{proposition}[Drift and demeaning]\label{prop:drift}
+Let $r_t = \mu + e_t$ where $(e_t)$ satisfies \cref{ass:null}, and let $f$ be odd and non-decreasing.
+Write $a_n = (\mu/\sigma)\,\|\theta(n)\|_1/\|\theta(n)\|_2$, which equals $(\mu/\sigma)\sqrt n$ for EMA rules.
+\begin{enumerate}[label=(\alph*)]
+\item (Raw returns.) Under \cref{ass:gauss} (not needed for the dimmer), in probability,
+  \[ t_T(n)/\sqrt T \;\to\; (\mu/\sigma)\, g_f(a_n)\bigl(1 + O(\mu^2/\sigma^2)\bigr), \qquad g_f(a) = \E f(Z+a)\big/\sqrt{\E f(Z+a)^2}. \]
+  For $\mu > 0$, $P(M_T \ge u) \to 1$ for every $u$.
+\item (Demeaned returns.) Replace every $r_t$ by $r_t - \bar r$ before building signals and profits.
+  If $\nmax/T \to 0$, \cref{prop:limit} holds unchanged.
+  For Gaussian $e_t$, demeaning shifts the mean t-stat by
+\begin{equation}\label{eq:bias}
+  \E \,\tilde t_T(n) - \E \, t_T(n) = -\frac{\E f'(Z)}{\sqrt{\E f(Z)^2}}\;\frac{\|\theta(n)\|_1}{\|\theta(n)\|_2\sqrt T} + o(T^{-1/2}),
+\end{equation}
+  which is $-\sqrt{n/T}$ for the EMA dimmer and $-\sqrt{2n/(\pi T)}$ for the EMA switch.
+\item (Self-normalisation.) The t-ratio has its own bias of the same order, with or without demeaning.
+  For the EMA dimmer $\E \, t_T(n) = -\tfrac12\sqrt{n/T} + o(T^{-1/2})$ under the null; for the switch this term is zero.
+\end{enumerate}
+\end{proposition}
+
+Part (a) explains a failure seen in \cref{sec:finite}: with drift, false alarms grow with the sample length.
+At a daily Sharpe ratio of $0.05$ the rate of lucky $t \ge 2$ reaches $0.81$ at $T = 10{,}000$ days.
+For comparison, the NIFTY~50 had a daily Sharpe ratio of $0.036$ over 2009--2022.
+The bootstrap tests fail in the same way, because they resample the drift with the data (\cref{sec:size}).
+Part (b) shows that demeaning restores the null in large samples.
+Parts (b) and (c) show that in finite samples both biases are negative and largest at long lookbacks.
+The correction therefore errs on the safe side.
+At $n = 250$ and $T = 2{,}500$, demeaning shifts the dimmer t-stat by $-0.32$, and simulation gives $-0.31$.
+The self-normalisation term adds $-0.16$ in theory and $-0.15$ in simulation.
+The mean demeaned dimmer t-stat is therefore about $-0.46$ (\cref{app:proofs}).
+The demeaning uses only in-sample data, so it adds no look-ahead.
+
+\subsection{Three steps}\label{sec:steps}
+
+\Cref{alg:recipe} lists the steps.
+Step~3a is a closed form and costs microseconds.
+For the switch it under-states the luck by 4--15\% (\cref{tab:accuracy}), so decisions should use Step~3b.
+Step~3b is a Monte Carlo simulation of the Gaussian limit field, built from its closed-form kernel, not from the market.
+This paper calls it the \emph{field simulation}.
+It works on any grid and for any sizing.
+Its p-value is that of the Gaussian limit, up to Monte Carlo error.
+For the data it is asymptotically valid on a fixed grid (\cref{sec:limit}).
+It needs one eigen-decomposition of an $m \times m$ matrix and a few seconds for $10^6$ draws.
+Unlike the bootstrap, it needs no block length and no resampling of returns.
+
+Step~3c is the robust variant for returns with volatility clustering.
+It replaces the closed-form kernel by the correlation matrix of $\hat\Omega$ (\cref{rem:hetero}), estimated from the profits of the sweep.
+It needs neither constant conditional variance nor Gaussian signals.
+It is a Gaussian multiplier bootstrap in the sense of \citet{chernozhukov2013gaussian}, and it costs the same as Step~3b.
+It gives up the closed-form kernel, so it cannot explain its answer through the sweep length.
+
+\begin{algorithm}[t]
+\caption{Corrected p-value for the best lookback of a sweep}\label{alg:recipe}
+\KwIn{returns $r_1,\dots,r_T$; family $\theta$; grid $\N$ of $m$ lookbacks; sizing curve $f$}
+\KwOut{best lookback $\hat n$, best t-stat $M$, corrected p-value, corrected 5\% bar, conditional plateau p-value}
+Demean: $\tilde r_t = r_t - \bar r$ (in-sample mean only)\;
+Compute the t-curve $t(n)$ for $n \in \N$ from $\tilde r$; set $M = \max_n t(n)$, $\hat n = \arg\max_n t(n)$\;
+\eIf{$f$ is smooth ($\kappa_f < \infty$)}{
+  3a. $p \le \Phibar(M) + L_f\, e^{-M^2/2}/(2\pi)$ with $L_f = c_w\sqrt{\kappa_f}\,\ln(\nmax/\nmin)$\;
+}{
+  3a. $p \approx$ grid-aware formula of \cref{app:grid}\;
+}
+3b. Field simulation: form $K = R_f(\rho)$ on $\N$; draw $Z^{(b)} \sim N(0,K)$, $b = 1,\dots,B$; set $p = B^{-1}\#\{b : \max Z^{(b)} \ge M\}$\;
+3c. Robust: as 3b, with $K$ the correlation matrix of $\hat\Omega_{nm} = T^{-1}\sum_t \pi_{t+1}(n)\,\pi_{t+1}(m)$\;
+Plateau (if $M \ge 2$): width $W$ of the widest run of $t(n) \ge 2$; its p-value \cref{eq:plateaup} is the share of draws with a run at least as wide, among draws with $\max Z^{(b)} \ge 2$\;
+\end{algorithm}
+
+\Cref{tab:crit} gives corrected 5\% and 1\% bars for common EMA sweeps, so many users need no computation at all.
+A best lookback with t-stat below the bar is consistent with luck.
+The bars are far below Bonferroni's, because nearby lookbacks are near-copies.
+
+\input{tables/critical_values}

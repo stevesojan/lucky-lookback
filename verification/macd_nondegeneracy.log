@@ -1,0 +1,6 @@
+MACD domain: fast 3-30, slow 10-200, slow >= 2 fast; 1941 mesh points (incl. slanted edge)
+smallest eigenvalue of the metric g over D: 7.6233e-03 (median 2.3363e-02)
+smallest eigenvalue of corr(Z, grad Z, Hess Z) over D: -1.9312e-15 at fast 7.98, slow 21.15
+largest correlation between settings >= 0.05 apart in log coordinates: 0.999986
+  step check h=0.0002: smallest joint eigenvalue at the worst point -3.4296e-16
+  step check h=5e-05: smallest joint eigenvalue at the worst point -5.6985e-16

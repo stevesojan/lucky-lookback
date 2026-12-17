@@ -1,0 +1,65 @@
+E6 NSE application (EMA 5-250; in-sample to 2022, out-of-sample 2023+; drift removed)
+
+INDICES
+  NIFTY50  linear IS days 3245 best n=5 max t=0.45 | naive=0.327 bonferroni=1.000 sidak_meff=0.862 dsr_N=0.626 dsr_meff=0.452 rc=0.450 spa=0.435 ours_formula=0.609 ours_grid=0.609 ours_exact=0.573 averaged=0.552 robust=0.507 plateau_p=1.000 plateau_p_cond=1.000 mass_p=1.000 | IS Sharpe net10 -0.33 OOS gross -0.04 net10 -0.86 net20 -1.66 OOS timing t -0.06
+  NIFTY50  sign   IS days 3245 best n=10 max t=1.86 | naive=0.032 bonferroni=1.000 sidak_meff=0.439 dsr_N=0.519 dsr_meff=0.269 rc=0.154 spa=0.131 ours_formula=0.196 ours_grid=0.156 ours_exact=0.190 averaged=0.159 robust=0.179 plateau_p=1.000 plateau_p_cond=1.000 mass_p=0.193 | IS Sharpe net10 0.06 OOS gross 0.38 net10 -0.26 net20 -0.89 OOS timing t 0.76
+  SENSEX   linear IS days 5782 best n=5 max t=0.92 | naive=0.178 bonferroni=1.000 sidak_meff=0.624 dsr_N=0.299 dsr_meff=0.228 rc=0.234 spa=0.170 ours_formula=0.381 ours_grid=0.381 ours_exact=0.364 averaged=0.340 robust=0.339 plateau_p=1.000 plateau_p_cond=1.000 mass_p=1.000 | IS Sharpe net10 -0.12 OOS gross -0.03 net10 -0.87 net20 -1.69 OOS timing t -0.01
+  SENSEX   sign   IS days 5782 best n=11 max t=3.90 | naive=0.000 bonferroni=0.012 sidak_meff=0.001 dsr_N=0.117 dsr_meff=0.016 rc=0.001 spa=0.001 ours_formula=0.001 ours_grid=0.001 ours_exact=0.001 averaged=0.000 robust=0.001 plateau_p=0.000 plateau_p_cond=0.003 mass_p=0.000 | IS Sharpe net10 0.52 OOS gross 0.27 net10 -0.38 net20 -1.01 OOS timing t 0.61
+
+STOCKS (NSE-200 current members; survivorship caveat)
+  linear: 162 stocks, mean max t 0.32
+    naive          share p<=5%: 0.117  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant -0.196  | not -0.487
+    bonferroni     share p<=5%: 0.012  BH-10%:   2  BY-10%:   1  OOS net10 Sharpe | significant +0.195  | not -0.461
+    sidak_meff     share p<=5%: 0.056  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant +0.167  | not -0.489
+    dsr_N          share p<=5%: 0.031  BH-10%:   1  BY-10%:   1  OOS net10 Sharpe | significant +0.189  | not -0.473
+    dsr_meff       share p<=5%: 0.074  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant -0.048  | not -0.485
+    rc             share p<=5%: 0.031  BH-10%:   0  BY-10%:   0  OOS net10 Sharpe | significant +0.039  | not -0.469
+    spa            share p<=5%: 0.031  BH-10%:   0  BY-10%:   0  OOS net10 Sharpe | significant +0.381  | not -0.480
+    ours_formula   share p<=5%: 0.056  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant +0.167  | not -0.489
+    ours_grid      share p<=5%: 0.056  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant +0.167  | not -0.489
+    ours_exact     share p<=5%: 0.056  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant +0.167  | not -0.489
+    averaged       share p<=5%: 0.062  BH-10%:   2  BY-10%:   2  OOS net10 Sharpe | significant -0.021  | not -0.481
+    robust         share p<=5%: 0.068  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant +0.053  | not -0.490
+    plateau_p      share p<=5%: 0.062  BH-10%:   0  BY-10%:   0  OOS net10 Sharpe | significant -0.021  | not -0.481
+    plateau_p_cond share p<=5%: 0.012  BH-10%:   0  BY-10%:   0  OOS net10 Sharpe | significant -0.634  | not -0.451
+    mass_p         share p<=5%: 0.062  BH-10%:   1  BY-10%:   1  OOS net10 Sharpe | significant -0.021  | not -0.481
+    Spearman(IS max t, OOS net10 Sharpe) = +0.042
+    oos_sharpe_gross       mean all -0.161 | flagged (ours_exact) +0.450 | rest -0.197 | share > 0: 0.370
+    oos_sharpe_net10       mean all -0.453 | flagged (ours_exact) +0.167 | rest -0.489 | share > 0: 0.278
+    oos_sharpe_net20       mean all -0.744 | flagged (ours_exact) -0.115 | rest -0.781 | share > 0: 0.173
+    oos_sharpe_gross_lag1  mean all -0.122 | flagged (ours_exact) -0.052 | rest -0.126 | share > 0: 0.407
+    oos_sharpe_net10_lag1  mean all -0.435 | flagged (ours_exact) -0.352 | rest -0.440 | share > 0: 0.253
+    oos_sharpe_net20_lag1  mean all -0.747 | flagged (ours_exact) -0.650 | rest -0.753 | share > 0: 0.160
+    oos_t_timing           mean all -0.232 | flagged (ours_exact) +0.878 | rest -0.298 | share > 0: 0.420
+    ours_exact p-value histogram (10 bins): 17 6 10 7 10 16 13 27 22 34
+  sign: 162 stocks, mean max t 1.29
+    naive          share p<=5%: 0.315  BH-10%:  33  BY-10%:  12  OOS net10 Sharpe | significant -0.124  | not -0.190
+    bonferroni     share p<=5%: 0.031  BH-10%:   1  BY-10%:   1  OOS net10 Sharpe | significant -0.275  | not -0.166
+    sidak_meff     share p<=5%: 0.093  BH-10%:   5  BY-10%:   1  OOS net10 Sharpe | significant -0.072  | not -0.179
+    dsr_N          share p<=5%: 0.037  BH-10%:   2  BY-10%:   1  OOS net10 Sharpe | significant +0.159  | not -0.182
+    dsr_meff       share p<=5%: 0.130  BH-10%:   4  BY-10%:   1  OOS net10 Sharpe | significant -0.044  | not -0.188
+    rc             share p<=5%: 0.093  BH-10%:   0  BY-10%:   0  OOS net10 Sharpe | significant -0.072  | not -0.179
+    spa            share p<=5%: 0.117  BH-10%:   5  BY-10%:   0  OOS net10 Sharpe | significant -0.075  | not -0.181
+    ours_formula   share p<=5%: 0.093  BH-10%:   5  BY-10%:   1  OOS net10 Sharpe | significant -0.072  | not -0.179
+    ours_grid      share p<=5%: 0.105  BH-10%:   6  BY-10%:   1  OOS net10 Sharpe | significant -0.097  | not -0.177
+    ours_exact     share p<=5%: 0.093  BH-10%:   6  BY-10%:   1  OOS net10 Sharpe | significant -0.072  | not -0.179
+    averaged       share p<=5%: 0.117  BH-10%:   7  BY-10%:   1  OOS net10 Sharpe | significant -0.036  | not -0.187
+    robust         share p<=5%: 0.093  BH-10%:   6  BY-10%:   1  OOS net10 Sharpe | significant -0.072  | not -0.179
+    plateau_p      share p<=5%: 0.099  BH-10%:   3  BY-10%:   2  OOS net10 Sharpe | significant -0.054  | not -0.182
+    plateau_p_cond share p<=5%: 0.037  BH-10%:   2  BY-10%:   0  OOS net10 Sharpe | significant -0.117  | not -0.171
+    mass_p         share p<=5%: 0.117  BH-10%:   7  BY-10%:   2  OOS net10 Sharpe | significant -0.058  | not -0.184
+    Spearman(IS max t, OOS net10 Sharpe) = +0.090
+    oos_sharpe_gross       mean all +0.073 | flagged (ours_exact) +0.199 | rest +0.060 | share > 0: 0.549
+    oos_sharpe_net10       mean all -0.169 | flagged (ours_exact) -0.072 | rest -0.179 | share > 0: 0.401
+    oos_sharpe_net20       mean all -0.410 | flagged (ours_exact) -0.342 | rest -0.416 | share > 0: 0.315
+    oos_sharpe_gross_lag1  mean all +0.065 | flagged (ours_exact) +0.008 | rest +0.070 | share > 0: 0.549
+    oos_sharpe_net10_lag1  mean all -0.178 | flagged (ours_exact) -0.263 | rest -0.169 | share > 0: 0.395
+    oos_sharpe_net20_lag1  mean all -0.419 | flagged (ours_exact) -0.533 | rest -0.407 | share > 0: 0.272
+    oos_t_timing           mean all +0.257 | flagged (ours_exact) +0.558 | rest +0.227 | share > 0: 0.599
+    ours_exact p-value histogram (10 bins): 25 18 11 16 21 19 15 8 14 15
+
+JOINT FAMILY (dimmer and switch together, 2 x 162 tests)
+    naive          BH-10%:  26  BY-10%:  11
+    ours_exact     BH-10%:   8  BY-10%:   3
+    robust         BH-10%:   8  BY-10%:   3
+    averaged       BH-10%:   8  BY-10%:   3

@@ -1,0 +1,97 @@
+\section{Introduction}\label{sec:intro}
+
+A trader backtests a moving-average trend rule on the NIFTY~50.
+The rule goes fully long or fully short and needs one setting, the lookback.
+The trader tries every lookback from 5 to 250 days.
+A 10-day lookback works best, with a t-statistic of 1.86.
+The one-sided p-value is $0.032$.
+Is the trend real?
+
+It is probably not.
+The best of 246 lookbacks looks good even when no lookback has any skill, because it is the luckiest of many tries.
+\Cref{sec:indices} shows that the corrected p-value of this example is $0.19$.
+The difficulty is that the tries are not independent.
+A 20-day and a 21-day rule hold nearly the same positions.
+So the 246 tries are worth only a handful of independent ones.
+How many, exactly, is the question this paper answers.
+
+\subsection{Why it matters}
+
+Parameter sweeps are the daily routine of systematic trading.
+They also produce false discoveries at scale.
+\citet{bailey2014pseudo} show that a researcher who tries enough settings will find an impressive backtest in pure noise.
+\citet{harvey2016cross} argue that much of the published evidence on return predictors does not survive a correction for multiple tests.
+The cost is not only academic.
+Over-fitted backtests steer savings into strategies that do not work.
+
+The problem is acute for Indian retail traders.
+The Securities and Exchange Board of India studied individual traders in equity futures and options.
+It reports that 93\% of them lost money between FY22 and FY24 \citep{sebi2024analysis}.
+Their aggregate losses were about Rs~1.8 lakh crore, or Rs~1.8 trillion.
+Rule-based strategies with tuned settings are easy to build on retail platforms, and their backtests are easy to over-fit.
+A correction cheap enough to print beside every backtest would help traders, fund selectors and regulators alike.
+It answers one simple question: could luck alone have produced this result?
+
+\subsection{What existing tools miss}
+
+Three families of tools exist, and each falls short for lookback sweeps.
+Bonferroni-type corrections treat the 246 lookbacks as independent and demand $t \ge 3.54$ at 5\%; the corrected bar is 2.11 for linear sizing.
+The Deflated Sharpe Ratio \citep{bailey2014deflated} needs the ``number of independent trials'' as an input.
+Effective-count estimators, such as the eigenvalue rule of \citet{li2005adjusting}, give a useful single number.
+But no single count matches the tail of the best t-stat at every threshold (\cref{cor:neff}).
+Bootstrap tests such as the Reality Check \citep{white2000reality} and SPA \citep{hansen2005test} are asymptotically valid.
+But they are slow, need a block length, and do not explain why a sweep is costly.
+Econometric theory treats the lookback as a parameter that exists only under the alternative \citep{davies1977hypothesis,davies1987hypothesis,andrews1996testing,hansen1996inference}.
+It covers linear position sizing by simulation and says nothing about sign sizing, grids or plateaus.
+
+\subsection{Approach and contributions}
+
+This paper treats the t-statistic as a random function of the lookback, the \emph{t-curve}.
+Under the null of no predictability, the t-stats at any fixed set of lookbacks converge jointly to a Gaussian vector.
+For moving-average rules this vector comes from a Gaussian process.
+The process is stationary in the logarithm of the lookback, with correlations in closed form.
+The probability that luck lifts the best t-stat above a level then follows from the geometry of extremes of Gaussian processes.
+The tools are classical: Rice's formula, Slepian's inequality, Pickands' theorem, the Gaussian kinematic formula and the Cameron--Martin theorem.
+The contribution is what they imply for this family of trading rules, made explicit and checked.
+All results are asymptotic in the sample length, for a grid of lookbacks fixed in advance.
+The paper makes five contributions.
+
+\begin{enumerate}
+\item \textbf{A one-number price for a sweep (\cref{thm:smooth}).}
+  For smooth position sizing, the chance of a lucky best t-stat is bounded by $\Phibar(u) + L_f e^{-u^2/2}/(2\pi)$ with sweep length $L_f = c_w\sqrt{\kappa_f}\,\ln(\nmax/\nmin)$.
+  The constant $c_w$ depends on the rule family and $\kappa_f$ on the sizing curve.
+  The price grows with the logarithm of the range, not with the number of lookbacks.
+  For linear sizing this makes Davies' bound for the Andrews--Ploberger kernel explicit; the sizing factor and the any-grid statement are new.
+  The bound is within 1.5\% of simulation for linear sizing.
+\item \textbf{Sizing sets the price (\cref{thm:cheapest,thm:switch}).}
+  Among sizing curves that treat up- and down-trends alike, linear sizing is the cheapest sweep at every threshold and on every grid.
+  Sign sizing makes the t-curve rough, with kernel $1 - (2/\pi)\gd(|\Delta|/2)$.
+  Its extremes follow Pickands' regime, and its price depends on the grid through a closed-form constant.
+  As a consequence, no fixed ``number of trials'' describes a sweep (\cref{cor:neff}).
+\item \textbf{The shape of a real trend (\cref{thm:trend,prop:plateau}).}
+  Under a hidden AR(1) trend the expected t-curve is the bell $\delta\,\sech(\frac12\ln(n/n^*))$, centred on the lookback that matches the trend's persistence.
+  This shape yields the optimal pooled test and a theory of plateaus.
+  A wide plateau is weak evidence for linear sizing and strong evidence for sign sizing.
+\item \textbf{A practical recipe (\cref{sec:recipe}).}
+  Three steps give a corrected p-value, a corrected bar and a plateau p-value.
+  For volatility clustering, a robust variant estimates the correlations from the data.
+  Drift must be removed first; \cref{prop:drift} gives the resulting bias in closed form.
+  \Cref{tab:crit} lists corrected bars for common sweeps, and \cref{prop:macd} extends the method to two-dial MACD sweeps.
+\item \textbf{Evidence (\cref{sec:simulations,sec:benchmarks,sec:application}).}
+  Simulations of the limit field confirm the closed forms, within 1.5\% for linear sizing.
+  In simulated Gaussian and GARCH markets with drift removed, the field simulation keeps the false-alarm rate below 5\%.
+  At nominal 5\% it has more power than Bonferroni, the Reality Check and the Deflated Sharpe Ratio with the raw trial count.
+  For linear sizing it also beats SPA.
+  At matched false-alarm rates it keeps an edge of up to 4 points over both bootstrap tests.
+  The Deflated Sharpe Ratio with an effective trial count is competitive and does better for slow trends.
+  Across 162 NSE stocks, the correction cuts the share with a ``significant'' switch rule from 31.5\% to 9.3\%.
+\end{enumerate}
+
+The paper is organised as follows.
+\Cref{sec:related} reviews related work.
+\Cref{sec:setup} sets up the problem and \cref{sec:theory} prices a sweep.
+\Cref{sec:alternative} studies real trends and plateaus, and \cref{sec:recipe} gives the recipe.
+\Cref{sec:simulations,sec:benchmarks,sec:application} report simulations, benchmarks and the application.
+\Cref{sec:limitations} discusses limitations and \cref{sec:conclusion} concludes.
+Proofs are in \cref{app:proofs}.
+The code and all results are public at \url{https://github.com/stevesojan/lucky-lookback} (\cref{app:repro}).

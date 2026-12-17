@@ -1,0 +1,10 @@
+lee   T=10000: max|sim - delta*sech| = 0.304;  max|sim - corrected| = 0.024; at n*: sim 2.258, limit 2.500, corrected 2.280
+lee   T=40000: max|sim - delta*sech| = 0.090;  max|sim - corrected| = 0.064; at n*: sim 2.424, limit 2.500, corrected 2.385
+mine  T=10000: max|sim - delta*sech| = 0.314;  max|sim - corrected| = 0.035; at n*: sim 2.251, limit 2.500, corrected 2.280
+mine  T=40000: max|sim - delta*sech| = 0.161;  max|sim - corrected| = 0.026; at n*: sim 2.403, limit 2.500, corrected 2.385
+attenuation at n=n*=20, T=2500, delta=2.5: factor 0.889 -> mean t at n* ~ 2.18 (limit 2.50)
+attenuation at n=n*=39, T=2500, delta=2.5: factor 0.863 -> mean t at n* ~ 2.10 (limit 2.50)
+attenuation at n=n*=150, T=2500, delta=2.5: factor 0.783 -> mean t at n* ~ 1.84 (limit 2.50)
+attenuation at n=n*=20, T=10000, delta=2.5: factor 0.940 -> mean t at n* ~ 2.33 (limit 2.50)
+attenuation at n=n*=39, T=10000, delta=2.5: factor 0.925 -> mean t at n* ~ 2.28 (limit 2.50)
+attenuation at n=n*=150, T=10000, delta=2.5: factor 0.872 -> mean t at n* ~ 2.12 (limit 2.50)

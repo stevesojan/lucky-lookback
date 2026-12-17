@@ -1,0 +1,58 @@
+kernels built [801s]
+tanh1    (1-R)/(1-rho) at theta=2e-3: 1.1778 vs kappa 1.1778  |mine-lee| (rho=.3..0.99999): 2.2e-10 2.3e-10 2.6e-11 8.1e-12 3.3e-12 9.1e-10  rel diff of 1-R at 0.99999: 7.75e-05
+tanh2    (1-R)/(1-rho) at theta=2e-3: 1.6116 vs kappa 1.6116  |mine-lee| (rho=.3..0.99999): 4.3e-14 4.7e-10 1.2e-09 7.4e-11 3.7e-11 5.8e-09  rel diff of 1-R at 0.99999: 3.61e-04
+tanh4    (1-R)/(1-rho) at theta=2e-3: 2.6156 vs kappa 2.6156  |mine-lee| (rho=.3..0.99999): 1.1e-09 1.3e-09 3.8e-09 6.6e-10 7.1e-10 3.9e-08  rel diff of 1-R at 0.99999: 1.51e-03
+tanh10   (1-R)/(1-rho) at theta=2e-3: 5.7687 vs kappa 5.7691  |mine-lee| (rho=.3..0.99999): 2.8e-09 6.0e-09 1.9e-08 4.8e-08 4.0e-08 5.4e-07  rel diff of 1-R at 0.99999: 9.34e-03
+clip1    (1-R)/(1-rho) at theta=2e-3: 1.3223 vs kappa 1.3229  |mine-lee| (rho=.3..0.99999): 2.6e-10 2.6e-10 2.2e-11 1.4e-10 4.5e-07 2.8e-08  rel diff of 1-R at 0.99999: 2.15e-03
+clip0.5  (1-R)/(1-rho) at theta=2e-3: 2.0661 vs kappa 2.0684  |mine-lee| (rho=.3..0.99999): 5.0e-10 3.7e-10 4.5e-10 5.2e-10 1.8e-06 1.2e-07  rel diff of 1-R at 0.99999: 5.59e-03
+cubic    (1-R)/(1-rho) at theta=2e-3: 1.3871 vs kappa 1.3871
+relu0 R(0.7): quadrature 0.6334 vs MC 0.6344
+tanh4 R(0.9): quadrature 0.81382 vs MC 0.81374
+R_f(rho) - rho max over [0,1] for tanh1  : +0.00e+00
+R_f(rho) - rho max over [0,1] for tanh2  : +0.00e+00
+R_f(rho) - rho max over [0,1] for tanh4  : +0.00e+00
+R_f(rho) - rho max over [0,1] for tanh10 : +0.00e+00
+R_f(rho) - rho max over [0,1] for clip1  : +0.00e+00
+R_f(rho) - rho max over [0,1] for clip0.5: +3.06e-07
+R_f(rho) - rho max over [0,1] for relu0  : +0.00e+00
+R_f(rho) - rho max over [0,1] for cubic  : +0.00e+00
+R_f(rho) - rho max over [0,1] for herm   : +0.00e+00
+R_f(rho) - rho max over [0,1] for shift1 : +5.00e-01   <-- E f != 0: R_f > rho, cheaper than the dimmer
+R_f(rho) - rho max over [0,1] for sign   : +0.00e+00
+-- EMA integer 5-250: m=246, min rho=0.277
+   OK         tanh1    u=1.0: 3.428e-01 vs lin 3.336e-01 (z=+6.2)  u=2.0: 6.598e-02 vs lin 6.348e-02 (z=+2.6)  u=3.0: 5.059e-03 vs lin 4.669e-03 (z=+5.9)  u=4.0: 1.431e-04 vs lin 1.337e-04 (z=+5.0)
+   OK         tanh4    u=1.0: 3.976e-01 vs lin 3.336e-01 (z=+42.2)  u=2.0: 8.400e-02 vs lin 6.348e-02 (z=+19.0)  u=3.0: 6.641e-03 vs lin 4.669e-03 (z=+25.6)  u=4.0: 1.979e-04 vs lin 1.337e-04 (z=+28.7)
+   OK         clip0.5  u=1.0: 3.799e-01 vs lin 3.336e-01 (z=+30.6)  u=2.0: 7.927e-02 vs lin 6.348e-02 (z=+13.8)  u=3.0: 6.221e-03 vs lin 4.669e-03 (z=+20.2)  u=4.0: 1.787e-04 vs lin 1.337e-04 (z=+21.1)
+   OK         sign     u=1.0: 5.491e-01 vs lin 3.336e-01 (z=+140.6)  u=2.0: 1.465e-01 vs lin 6.348e-02 (z=+46.9)  u=3.0: 1.465e-02 vs lin 4.669e-03 (z=+66.3)  u=4.0: 5.211e-04 vs lin 1.337e-04 (z=+82.3)
+   OK         relu0    u=1.0: 3.623e-01 vs lin 3.336e-01 (z=+19.1)  u=2.0: 7.166e-02 vs lin 6.348e-02 (z=+7.8)  u=3.0: 5.497e-03 vs lin 4.669e-03 (z=+11.7)  u=4.0: 1.554e-04 vs lin 1.337e-04 (z=+11.1)
+   OK         herm     u=1.0: 3.965e-01 vs lin 3.336e-01 (z=+41.4)  u=2.0: 8.037e-02 vs lin 6.348e-02 (z=+16.0)  u=3.0: 6.126e-03 vs lin 4.669e-03 (z=+20.2)  u=4.0: 1.792e-04 vs lin 1.337e-04 (z=+21.8)
+   OK         cubic    u=1.0: 3.583e-01 vs lin 3.336e-01 (z=+16.4)  u=2.0: 6.922e-02 vs lin 6.348e-02 (z=+5.8)  u=3.0: 5.429e-03 vs lin 4.669e-03 (z=+10.6)  u=4.0: 1.530e-04 vs lin 1.337e-04 (z=+10.2)
+   (E f != 0, not covered) shift1   u=1.0: 2.766e-01 vs lin 3.336e-01 (z=-39.2)  u=2.0: 5.033e-02 vs lin 6.348e-02 (z=-15.2)  u=3.0: 3.683e-03 vs lin 4.669e-03 (z=-16.6)  u=4.0: 1.024e-04 vs lin 1.337e-04 (z=-19.5)
+-- EMA log-spaced 25 pts 5-250: m=25, min rho=0.277
+   OK         tanh1    u=1.0: 3.441e-01 vs lin 3.318e-01 (z=+8.3)  u=2.0: 6.734e-02 vs lin 6.393e-02 (z=+9.5)  u=3.0: 5.047e-03 vs lin 4.809e-03 (z=+9.6)  u=4.0: 1.437e-04 vs lin 1.349e-04 (z=+13.5)
+   OK         tanh4    u=1.0: 3.984e-01 vs lin 3.318e-01 (z=+43.9)  u=2.0: 8.304e-02 vs lin 6.393e-02 (z=+46.8)  u=3.0: 6.662e-03 vs lin 4.809e-03 (z=+63.5)  u=4.0: 1.951e-04 vs lin 1.349e-04 (z=+78.3)
+   OK         clip0.5  u=1.0: 3.785e-01 vs lin 3.318e-01 (z=+30.9)  u=2.0: 7.791e-02 vs lin 6.393e-02 (z=+35.6)  u=3.0: 6.079e-03 vs lin 4.809e-03 (z=+45.6)  u=4.0: 1.763e-04 vs lin 1.349e-04 (z=+56.8)
+   OK         sign     u=1.0: 5.070e-01 vs lin 3.318e-01 (z=+114.1)  u=2.0: 1.262e-01 vs lin 6.393e-02 (z=+105.7)  u=3.0: 1.131e-02 vs lin 4.809e-03 (z=+150.0)  u=4.0: 3.595e-04 vs lin 1.349e-04 (z=+197.7)
+   OK         relu0    u=1.0: 3.592e-01 vs lin 3.318e-01 (z=+18.2)  u=2.0: 7.103e-02 vs lin 6.393e-02 (z=+19.2)  u=3.0: 5.453e-03 vs lin 4.809e-03 (z=+24.7)  u=4.0: 1.550e-04 vs lin 1.349e-04 (z=+29.7)
+   OK         herm     u=1.0: 3.977e-01 vs lin 3.318e-01 (z=+43.4)  u=2.0: 8.044e-02 vs lin 6.393e-02 (z=+43.2)  u=3.0: 6.107e-03 vs lin 4.809e-03 (z=+48.7)  u=4.0: 1.766e-04 vs lin 1.349e-04 (z=+59.6)
+   OK         cubic    u=1.0: 3.586e-01 vs lin 3.318e-01 (z=+17.8)  u=2.0: 7.087e-02 vs lin 6.393e-02 (z=+18.9)  u=3.0: 5.343e-03 vs lin 4.809e-03 (z=+21.1)  u=4.0: 1.540e-04 vs lin 1.349e-04 (z=+28.5)
+   (E f != 0, not covered) shift1   u=1.0: 2.759e-01 vs lin 3.318e-01 (z=-38.5)  u=2.0: 5.091e-02 vs lin 6.393e-02 (z=-39.6)  u=3.0: 3.718e-03 vs lin 4.809e-03 (z=-48.1)  u=4.0: 1.047e-04 vs lin 1.349e-04 (z=-50.5)
+-- SMA integer 5-100: m=96, min rho=0.312
+   OK         tanh1    u=1.0: 3.733e-01 vs lin 3.576e-01 (z=+10.3)  u=2.0: 7.587e-02 vs lin 7.226e-02 (z=+4.4)  u=3.0: 6.102e-03 vs lin 5.712e-03 (z=+6.3)  u=4.0: 1.796e-04 vs lin 1.678e-04 (z=+7.0)
+   OK         tanh4    u=1.0: 4.315e-01 vs lin 3.576e-01 (z=+47.9)  u=2.0: 9.768e-02 vs lin 7.226e-02 (z=+27.1)  u=3.0: 8.037e-03 vs lin 5.712e-03 (z=+33.2)  u=4.0: 2.423e-04 vs lin 1.678e-04 (z=+38.2)
+   OK         clip0.5  u=1.0: 4.141e-01 vs lin 3.576e-01 (z=+36.8)  u=2.0: 8.905e-02 vs lin 7.226e-02 (z=+19.2)  u=3.0: 7.329e-03 vs lin 5.712e-03 (z=+24.4)  u=4.0: 2.239e-04 vs lin 1.678e-04 (z=+29.5)
+   OK         sign     u=1.0: 5.684e-01 vs lin 3.576e-01 (z=+136.7)  u=2.0: 1.601e-01 vs lin 7.226e-02 (z=+65.1)  u=3.0: 1.574e-02 vs lin 5.712e-03 (z=+90.6)  u=4.0: 5.464e-04 vs lin 1.678e-04 (z=+116.7)
+   OK         relu0    u=1.0: 3.914e-01 vs lin 3.576e-01 (z=+22.1)  u=2.0: 8.135e-02 vs lin 7.226e-02 (z=+10.8)  u=3.0: 6.638e-03 vs lin 5.712e-03 (z=+14.5)  u=4.0: 1.936e-04 vs lin 1.678e-04 (z=+14.7)
+   OK         herm     u=1.0: 4.407e-01 vs lin 3.576e-01 (z=+53.8)  u=2.0: 9.502e-02 vs lin 7.226e-02 (z=+25.1)  u=3.0: 7.657e-03 vs lin 5.712e-03 (z=+28.7)  u=4.0: 2.269e-04 vs lin 1.678e-04 (z=+31.5)
+   OK         cubic    u=1.0: 3.909e-01 vs lin 3.576e-01 (z=+21.7)  u=2.0: 8.061e-02 vs lin 7.226e-02 (z=+10.0)  u=3.0: 6.511e-03 vs lin 5.712e-03 (z=+12.7)  u=4.0: 1.914e-04 vs lin 1.678e-04 (z=+13.6)
+   (E f != 0, not covered) shift1   u=1.0: 2.941e-01 vs lin 3.576e-01 (z=-43.0)  u=2.0: 5.610e-02 vs lin 7.226e-02 (z=-22.1)  u=3.0: 4.202e-03 vs lin 5.712e-03 (z=-28.2)  u=4.0: 1.249e-04 vs lin 1.678e-04 (z=-28.0)
+-- MACD fast 3..30 step 3 x slow 10..200 step 10 (slow>=2fast): m=173, min rho=0.163
+   OK         tanh1    u=1.0: 3.694e-01 vs lin 3.576e-01 (z=+7.7)  u=2.0: 7.500e-02 vs lin 7.114e-02 (z=+2.9)  u=3.0: 5.955e-03 vs lin 5.522e-03 (z=+4.5)  u=4.0: 1.784e-04 vs lin 1.661e-04 (z=+4.6)
+   OK         tanh4    u=1.0: 4.353e-01 vs lin 3.576e-01 (z=+50.4)  u=2.0: 9.963e-02 vs lin 7.114e-02 (z=+18.8)  u=3.0: 8.497e-03 vs lin 5.522e-03 (z=+26.6)  u=4.0: 2.606e-04 vs lin 1.661e-04 (z=+30.4)
+   OK         clip0.5  u=1.0: 4.140e-01 vs lin 3.576e-01 (z=+36.7)  u=2.0: 8.855e-02 vs lin 7.114e-02 (z=+12.3)  u=3.0: 7.395e-03 vs lin 5.522e-03 (z=+17.8)  u=4.0: 2.313e-04 vs lin 1.661e-04 (z=+22.0)
+   OK         sign     u=1.0: 5.819e-01 vs lin 3.576e-01 (z=+145.8)  u=2.0: 1.695e-01 vs lin 7.114e-02 (z=+48.8)  u=3.0: 1.793e-02 vs lin 5.522e-03 (z=+73.1)  u=4.0: 6.861e-04 vs lin 1.661e-04 (z=+98.8)
+   OK         relu0    u=1.0: 3.886e-01 vs lin 3.576e-01 (z=+20.2)  u=2.0: 8.220e-02 vs lin 7.114e-02 (z=+7.8)  u=3.0: 6.426e-03 vs lin 5.522e-03 (z=+9.2)  u=4.0: 2.032e-04 vs lin 1.661e-04 (z=+13.0)
+   OK         herm     u=1.0: 4.344e-01 vs lin 3.576e-01 (z=+49.8)  u=2.0: 9.124e-02 vs lin 7.114e-02 (z=+14.1)  u=3.0: 7.719e-03 vs lin 5.522e-03 (z=+20.6)  u=4.0: 2.397e-04 vs lin 1.661e-04 (z=+24.4)
+   OK         cubic    u=1.0: 3.870e-01 vs lin 3.576e-01 (z=+19.2)  u=2.0: 8.065e-02 vs lin 7.114e-02 (z=+7.0)  u=3.0: 6.429e-03 vs lin 5.522e-03 (z=+9.2)  u=4.0: 1.951e-04 vs lin 1.661e-04 (z=+10.5)
+   (E f != 0, not covered) shift1   u=1.0: 2.912e-01 vs lin 3.576e-01 (z=-45.0)  u=2.0: 5.420e-02 vs lin 7.114e-02 (z=-14.6)  u=3.0: 4.156e-03 vs lin 5.522e-03 (z=-15.9)  u=4.0: 1.192e-04 vs lin 1.661e-04 (z=-20.0)
+[829s]

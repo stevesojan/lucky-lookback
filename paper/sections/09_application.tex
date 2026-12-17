@@ -1,0 +1,175 @@
+\section{Application to Indian equities}\label{sec:application}
+
+This section applies the recipe to the Indian market, where retail interest in trend trading is high (\cref{sec:intro}).
+It is a worked example of the correction, not a test of an investable strategy.
+
+\subsection{Data and protocol}\label{sec:data}
+
+The data are daily closes of two indices and 162 stocks, all from Yahoo Finance.
+The NIFTY~50 runs from 17 September 2007 and the S\&P BSE Sensex from 1 July 1997, both to 4 December 2026.
+Both are price indices, so their returns exclude dividends.
+The stocks are the current members of the NIFTY~200 index, from January 2014 to 9 October 2026.
+Their closes are adjusted for splits and dividends.
+Thirty-eight recent listings with fewer than 750 in-sample days are excluded.
+On four market holidays the source repeats stale prices with zero volume for almost every stock; these dates are removed.
+Missing days are not filled, so a return runs from one close to the next.
+No series has a gap longer than six calendar days.
+Current membership creates survivorship bias, so the stock results describe survivors and are exploratory; the indices are free of it.
+\Cref{app:repro} describes the ticker and date manifest.
+
+Each series is split at 31 December 2022.
+The first 500 days are a burn-in for the longest EMA.
+The in-sample window has 3,245 days for the NIFTY~50, 5,782 for the Sensex and a median of 1,716 for the stocks.
+The out-of-sample window has about 965 days for the indices and a median of 929 for the stocks.
+Returns are demeaned with the in-sample mean only.
+The sweep covers EMA lookbacks 5--250 with dimmer and switch sizing, as two separate families fixed in advance.
+\Cref{alg:recipe} and every benchmark of \cref{sec:benchmarks} are applied in-sample.
+
+The best in-sample lookback is then traded out-of-sample at costs of 10 and 20 basis points per unit of turnover.
+A position set at the close of day $t$ earns the close-to-close return of day $t+1$.
+So the base case trades at the close.
+A one-day execution lag is reported as a check.
+Short positions are assumed available at the same cost.
+In India this needs futures or stock lending.
+Both cost more and do not cover every stock, so the net results flatter the rules.
+Two kinds of out-of-sample result are reported.
+The \emph{timing t} uses demeaned returns and measures predictability beyond the in-sample mean.
+Gross and net Sharpe ratios use the original returns, so they measure what an investor would have earned, drift included.
+
+\subsection{The two indices}\label{sec:indices}
+
+\begin{table}[t]
+\centering
+\caption{In-sample results (to 2022) for the two Indian indices: best EMA lookback $\hat n$, best t-stat $M$, widest plateau of $t \ge 2$ with its conditional p-value \cref{eq:plateaup}, and p-values of the best lookback. ``Proposed'' is the field simulation (Step~3b); ``robust'' is Step~3c.}
+\label{tab:indices}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& & & & \multicolumn{8}{c}{p-value of the best lookback} \\
+\cmidrule(lr){5-12}
+Index, sizing & $\hat n$ & $M$ & plateau (p) & naive & Bonf. & DSR-246 & DSR-$M_{\mathrm{eff}}$ & RC & SPA & Proposed & Robust \\
+\midrule
+NIFTY 50, dimmer & 5 & 0.45 & -- & .327 & 1 & .626 & .452 & .450 & .435 & .573 & .507 \\
+NIFTY 50, switch & 10 & 1.86 & -- & .032 & 1 & .519 & .269 & .154 & .131 & .190 & .179 \\
+Sensex, dimmer & 5 & 0.92 & -- & .178 & 1 & .299 & .228 & .234 & .170 & .364 & .339 \\
+Sensex, switch & 11 & 3.90 & $21.8\times$ (.003) & $<$.001 & .012 & .117 & .016 & .001 & .001 & $<$.001 & $<$.001 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Out-of-sample results (2023 to December 2026) for the lookback selected in-sample. Timing t uses demeaned returns. Sharpe ratios (SR) are annualised and use the original returns; ``lag'' columns execute one day later. Turnover is the mean daily change in position in-sample; a full reversal of a switch is 2.}
+\label{tab:oos}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Trade at the close} & \multicolumn{3}{c}{One-day lag} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Index, sizing & timing t & gross SR & net SR, 10bp & net SR, 20bp & gross SR & net SR, 10bp & net SR, 20bp & turnover \\
+\midrule
+NIFTY 50, dimmer & $-0.06$ & $-0.04$ & $-0.86$ & $-1.66$ & $0.67$ & $-0.33$ & $-1.34$ & 0.58 \\
+NIFTY 50, switch & $0.76$ & $0.38$ & $-0.26$ & $-0.89$ & $0.16$ & $-0.48$ & $-1.11$ & 0.36 \\
+Sensex, dimmer & $-0.01$ & $-0.03$ & $-0.87$ & $-1.69$ & $0.67$ & $-0.34$ & $-1.34$ & 0.56 \\
+Sensex, switch & $0.61$ & $0.27$ & $-0.38$ & $-1.01$ & $0.20$ & $-0.44$ & $-1.07$ & 0.32 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_nse_indices.pdf}
+\caption{In-sample t-curves of the NIFTY~50 and the Sensex over EMA lookbacks 5--250. Horizontal lines: naive 5\% bar ($1.645$), corrected 5\% bar (\cref{tab:crit}) and Bonferroni 5\% bar ($3.54$).}
+\label{fig:indices}
+\end{figure}
+
+\Cref{tab:indices,fig:indices} tell two different stories.
+The NIFTY~50 switch peaks at $n = 10$ with $t = 1.86$.
+The naive p-value is $0.032$, which most backtests would report as significant.
+The corrected p-value is $0.19$: luck explains this peak.
+The bootstrap tests agree (0.13--0.15), and so does the robust calibration (0.18).
+
+The Sensex switch is different.
+Its t-curve stays above 3.1 for every lookback from 5 to 30 and peaks at $n = 11$ with $t = 3.90$.
+Every method except DSR with $N = 246$ rejects luck at $p \le 0.016$; that DSR's fixed trial count over-penalises.
+Its plateau is $21.8$ times wide.
+Among lucky switch sweeps with a best $t \ge 2$, only 0.3\% have a plateau that wide.
+The dimmer curve of the same index stays below 1.
+\Cref{prop:plateau,thm:trend} give one reading of this contrast: the effect is about the direction of short-term moves, not their size.
+
+Yet the effect does not pay after 2022 (\cref{tab:oos}).
+Out-of-sample, the Sensex switch earns a timing t of $0.61$ and a gross Sharpe ratio of $0.27$.
+After costs its Sharpe ratio is $-0.38$ at 10 basis points and $-1.01$ at 20.
+The rule trades $0.32$ units of position per day on average, so costs dominate.
+With a one-day lag every index rule still loses money after costs.
+The out-of-sample window is under four years, so each Sharpe ratio there has a standard error of about $0.5$.
+A significant in-sample trend is necessary but not sufficient for a tradable one.
+
+\subsection{The cross-section of stocks}\label{sec:stocks}
+
+\begin{table}[t]
+\centering
+\caption{Share of 162 NIFTY~200 stocks whose best EMA lookback (5--250, in-sample to 2022) is flagged at 5\%, and the number of discoveries at a 10\% false discovery rate. BH is the Benjamini--Hochberg step \citep{benjamini1995controlling}; BY is the Benjamini--Yekutieli step, valid under any dependence \citep{benjamini2001control}. Dimmer and switch are separate families of 162 tests each.}
+\label{tab:stocks}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Dimmer} & \multicolumn{3}{c}{Switch} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & share $p \le 5\%$ & BH & BY & share $p \le 5\%$ & BH & BY \\
+\midrule
+Naive & .117 & 3 & 2 & .315 & 33 & 12 \\
+Bonferroni & .012 & 2 & 1 & .031 & 1 & 1 \\
+DSR, $N = 246$ & .031 & 1 & 1 & .037 & 2 & 1 \\
+DSR, $N = M_{\mathrm{eff}}$ & .074 & 3 & 2 & .130 & 4 & 1 \\
+Reality Check & .031 & 0 & 0 & .093 & 0 & 0 \\
+SPA & .031 & 0 & 0 & .117 & 5 & 0 \\
+Proposed (simulation) & .056 & 3 & 2 & .093 & 6 & 1 \\
+Proposed (closed form) & .056 & 3 & 2 & .093 & 5 & 1 \\
+Proposed (robust) & .068 & 3 & 2 & .093 & 6 & 1 \\
+Averaged & .062 & 2 & 2 & .117 & 7 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig6_nse_pvalues.pdf}
+\caption{Corrected p-values of the best lookback across 162 NIFTY~200 stocks. Under the null of no trends the histogram would be flat.}
+\label{fig:pvalues}
+\end{figure}
+
+\Cref{tab:stocks} shows the size of the problem.
+Without correction, 31.5\% of stocks appear to have a significant switch rule.
+That is more than six times the 5\% that luck alone would flag.
+After correction the share falls to 9.3\%, and to 5.6\% for the dimmer.
+The robust calibration gives the same switch share and 6.8\% for the dimmer.
+At a 10\% false discovery rate, the naive switch analysis reports 33 discoveries; the corrected analysis reports 6.
+
+These counts need care, because stocks share market and sector shocks and their p-values are dependent.
+The BH step controls the false discovery rate under independence or positive regression dependence \citep{benjamini2001control}.
+This paper does not verify that condition.
+The BY step holds under any dependence but is more conservative.
+With BY the naive switch analysis keeps 12 discoveries and the corrected one keeps 1.
+Pooling dimmer and switch into one family of 324 tests leaves 8 corrected BH discoveries against 26 naive ones.
+With BY the counts are 3 and 11.
+The correction covers the lookback sweep only, not other research choices such as the rule family, the sample split or the universe.
+
+\Cref{fig:pvalues} shows the corrected p-values.
+For the switch they pile up mildly near zero, which hints at a small number of real effects.
+For the dimmer they pile up near one.
+Many dimmer t-curves are negative: short-horizon mean reversion, not trend, dominates these stocks in-sample.
+The best dimmer lookback is the shortest one, $n = 5$, for 35\% of stocks.
+
+Out-of-sample results confirm the warning.
+The in-sample best t-stat barely ranks the out-of-sample net Sharpe ratio.
+Their rank correlation is $+0.04$ for the dimmer and $+0.09$ for the switch.
+Switch rules flagged by the correction earn a mean net Sharpe ratio of $-0.07$, against $-0.18$ for the rest.
+With a one-day lag the flagged group earns $-0.26$, no better than the rest ($-0.17$).
+Flagged dimmer rules earn $+0.17$ when trading at the close but $-0.35$ with the lag.
+So what little edge survives depends on trading at the close that sets the signal.
+For these surviving Indian large caps over 2014--2026, few lookback sweeps survive the correction.
+The survivors did not reliably earn their costs out of sample, under the stated execution and cost assumptions.

@@ -1,0 +1,206 @@
+\section{Comparison with benchmark methods}\label{sec:benchmarks}
+
+This section compares the proposed correction with the methods a practitioner would otherwise use.
+To the author's knowledge, no published study reports these benchmarks for lookback sweeps.
+All of them are therefore computed here on the same simulated data.
+
+\subsection{Methods}\label{sec:methods}
+
+Every method receives the same $T \times 246$ matrix of daily profits from an EMA 5--250 sweep and returns a p-value for the best lookback.
+\begin{itemize}
+\item \emph{Naive}: the one-sided p-value of the best t-stat, $\Phibar(M)$, with no correction.
+\item \emph{Bonferroni}: $\min(1, 246\,\Phibar(M))$.
+\item \emph{\v{S}id\'ak with $M_{\mathrm{eff}}$}: $1-(1-\Phibar(M))^{M_{\mathrm{eff}}}$, where $M_{\mathrm{eff}}$ is the effective number of tests of \citet{li2005adjusting}.
+It uses the eigenvalues of the sample correlation matrix of profits.
+\item \emph{Deflated Sharpe Ratio (DSR)} \citep{bailey2014deflated}, with the number of trials $N = 246$ or $N = M_{\mathrm{eff}}$.
+\item \emph{Reality Check (RC)} \citep{white2000reality} and \emph{SPA} \citep{hansen2005test}, with the stationary bootstrap \citep{politis1994stationary}, mean block length 10 and $B = 1{,}000$ resamples. SPA uses the studentised, consistent version.
+\item \emph{Proposed}: \cref{alg:recipe} in three forms.
+Step~3a is the closed form: the tube bound for the dimmer and the grid-aware formula for the switch.
+Step~3b is the field simulation.
+Step~3c is the robust form, with $10^4$ draws per sweep.
+\item \emph{Averaged}: the one-sided exponential average of \cref{sec:plateausim}, with its null distribution simulated from the limit field.
+\end{itemize}
+The Gaussian and GARCH rows below use zero-mean returns as simulated.
+The ``demeaned'' rows and all power rows remove the in-sample mean, as \cref{alg:recipe} does.
+Demeaning removes a constant drift exactly, so the ``drift, demeaned'' row is also the demeaned Gaussian null.
+The ``drift, raw'' row shows what happens without that step.
+
+\subsection{False alarms}\label{sec:size}
+
+\Cref{tab:size} reports how often each method flags a sweep at 5\% when no rule has any skill.
+Each cell uses 20,000 simulated markets of $T = 2{,}500$ days.
+The 95\% Wilson interval of a rate near 0.05 has a half-width of about 0.003.
+
+\begin{table}[t]
+\centering
+\caption{False-alarm rate at nominal 5\% in simulated null markets (EMA 5--250, $T = 2{,}500$, 20,000 markets per row). A valid method stays at or below 0.05. $^\dagger$: the 95\% Wilson interval lies above 0.05. Naive and raw-drift cells are not marked; all but one (Bonferroni, dimmer) are above 0.05. The closed form (3a) is the tube bound for the dimmer and the grid-aware formula for the switch.}
+\label{tab:size}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccccccc@{}}
+\toprule
+ & & & & & & & & & \multicolumn{3}{c}{Proposed} & \\
+\cmidrule(lr){10-12}
+Returns & Sizing & Naive & Bonf. & \v{S}id\'ak-$M_{\mathrm{eff}}$ & DSR-246 & DSR-$M_{\mathrm{eff}}$ & RC & SPA & 3a & 3b & 3c & Averaged \\
+\midrule
+Gaussian & dimmer & .111 & .000 & .025 & .012 & .043 & .036 & .027 & .042 & .043 & .043 & .044 \\
+GARCH-$t_5$ & dimmer & .096 & .000 & .020 & .016 & .049 & .020 & .014 & .034 & .034 & .037 & .039 \\
+Drift, demeaned & dimmer & .087 & .000 & .018 & .006 & .028 & .025 & .019 & .031 & .031 & .032 & .032 \\
+GARCH, demeaned & dimmer & .077 & .000 & .016 & .010 & .033 & .016 & .009 & .026 & .027 & .029 & .028 \\
+Drift, raw & dimmer & .466 & .033 & .235 & .115 & .284 & .344 & .265 & .300 & .301 & .303 & .253 \\
+\midrule
+Gaussian & switch & .256 & .002 & .027 & .011 & .042 & .049 & .065$^\dagger$ & .053 & .047 & .049 & .050 \\
+GARCH-$t_5$ & switch & .249 & .002 & .026 & .013 & .043 & .045 & .060$^\dagger$ & .049 & .044 & .048 & .050 \\
+Drift, demeaned & switch & .216 & .002 & .019 & .008 & .028 & .038 & .050 & .041 & .037 & .038 & .039 \\
+GARCH, demeaned & switch & .216 & .002 & .023 & .011 & .036 & .040 & .052 & .042 & .038 & .041 & .044 \\
+Drift, raw & switch & .625 & .073 & .230 & .088 & .222 & .299 & .334 & .310 & .298 & .301 & .277 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\Cref{tab:size} shows five results.
+First, the naive test flags 8--11\% of skill-free dimmer sweeps and 22--26\% of switch sweeps.
+Second, Bonferroni and DSR with $N = 246$ almost never flag anything; they are far too strict.
+Third, in every row without raw drift the field simulation (3b) stays between 0.027 and 0.047.
+The robust form (3c) stays between 0.029 and 0.049, and the Reality Check between 0.016 and 0.049.
+Under GARCH the robust form moves the rates closer to 5\%.
+The dimmer rate rises from 0.034 to 0.037, and the switch rate from 0.044 to 0.048.
+Fourth, SPA is liberal for the switch on returns that are not demeaned (0.065 and 0.060).
+The closed form for the switch reaches 0.053 in the Gaussian row, and its interval (0.050--0.056) touches 0.05.
+This matches its 4--15\% under-statement of luck in \cref{tab:accuracy}, and it is why decisions should use Step~3b.
+Fifth, raw drift breaks every method except Bonferroni for the dimmer.
+Both bootstrap tests fail too, because they resample the drift together with the noise.
+Demeaning (\cref{prop:drift}) is therefore a required step for all methods, not a feature of the proposed one.
+These rates are evidence for the tested return models; they do not prove 5\% control for every return process.
+
+DSR with $N = M_{\mathrm{eff}}$ also stays at or below 5\% in every row without raw drift (0.028--0.049).
+It needs the sample correlation matrix of the sweep's profits.
+The closed-form kernel of \cref{sec:kernel} gives that matrix without data.
+\Cref{cor:neff} shows that no fixed $N$ can match the tail at every threshold.
+
+\subsection{Power}\label{sec:benchpower}
+
+A correction that never flags anything is useless.
+\Cref{tab:power} reports detection rates when the market carries a hidden AR(1) trend (\cref{ass:trend}).
+The trend lookback is $n^* = 20$, 60 or 150 days, and $\delta = 2.5$ or 3 sets its strength.
+Each cell uses 10,000 demeaned markets of $T = 2{,}500$ days, so its standard error is at most 0.005.
+All methods see the same markets, so the comparisons are paired.
+The 95\% half-width of a difference between Step~3b and another method is at most 0.010.
+It is at most 0.007 except against Bonferroni and DSR-246.
+
+\begin{table}[t]
+\centering
+\caption{Detection rate at nominal 5\% in simulated markets with a hidden AR(1) trend (EMA 5--250, $T = 2{,}500$, 10,000 demeaned markets per row). The naive test is omitted because it is not valid (\cref{tab:size}).}
+\label{tab:power}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & & & & & & & \multicolumn{3}{c}{Proposed} & \\
+\cmidrule(lr){8-10}
+Sizing, $n^*$, $\delta$ & Bonf. & \v{S}id\'ak-$M_{\mathrm{eff}}$ & DSR-246 & DSR-$M_{\mathrm{eff}}$ & RC & SPA & 3a & 3b & 3c & Averaged \\
+\midrule
+dimmer, 20, 2.5 & .113 & .485 & .202 & .525 & .486 & .475 & .569 & .571 & .573 & .597 \\
+dimmer, 20, 3.0 & .214 & .624 & .286 & .650 & .621 & .611 & .705 & .706 & .707 & .728 \\
+dimmer, 60, 2.5 & .097 & .411 & .263 & .491 & .428 & .398 & .495 & .497 & .498 & .535 \\
+dimmer, 60, 3.0 & .161 & .526 & .347 & .605 & .537 & .509 & .608 & .610 & .609 & .640 \\
+dimmer, 150, 2.5 & .070 & .336 & .240 & .425 & .376 & .333 & .408 & .410 & .410 & .434 \\
+dimmer, 150, 3.0 & .118 & .417 & .312 & .514 & .463 & .411 & .493 & .495 & .498 & .524 \\
+\midrule
+switch, 20, 2.5 & .129 & .384 & .198 & .414 & .459 & .499 & .501 & .482 & .485 & .522 \\
+switch, 20, 3.0 & .217 & .512 & .281 & .527 & .576 & .611 & .618 & .603 & .604 & .646 \\
+switch, 60, 2.5 & .124 & .352 & .230 & .416 & .425 & .466 & .461 & .446 & .448 & .481 \\
+switch, 60, 3.0 & .180 & .445 & .308 & .514 & .513 & .555 & .554 & .535 & .539 & .573 \\
+switch, 150, 2.5 & .101 & .293 & .193 & .361 & .366 & .405 & .392 & .378 & .381 & .400 \\
+switch, 150, 3.0 & .147 & .368 & .260 & .437 & .437 & .479 & .467 & .450 & .454 & .477 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At the nominal level, Step~3b beats both bootstrap tests for the dimmer in every row.
+It leads RC by 3--9 points and SPA by 8--10 points.
+For the switch it beats RC by 1--3 points, and SPA is 1--3 points above it.
+SPA also raises more false alarms on demeaned null markets (0.050 against 0.037); \cref{sec:sapower} removes that difference.
+\v{S}id\'ak with $M_{\mathrm{eff}}$ is 7--10 points below Step~3b in every row.
+Bonferroni loses most of the power: 0.11 against 0.57 in the first row.
+DSR with $N = 246$ loses about half of it.
+The robust form (3c) is within 0.4 points of Step~3b in every row.
+The averaged statistic adds 2--4 points over the maximum in every row, as \cref{thm:trend}(c) suggests.
+
+DSR with $N = M_{\mathrm{eff}}$ is the strongest competitor.
+For the switch Step~3b beats it by 1--8 points.
+For the dimmer Step~3b beats it by about 5 points when the trend is fast ($n^* = 20$).
+The two are within 1 point at $n^* = 60$, and Step~3b trails by 1.5--2 points at $n^* = 150$.
+Its threshold adapts to the spread of Sharpe ratios across lookbacks, which a real trend widens.
+
+\subsection{Size-adjusted power}\label{sec:sapower}
+
+Nominal power mixes two things: how well a test ranks markets, and how close its false-alarm rate is to 5\%.
+Size-adjusted power removes the second.
+Each method gets its own p-value cut-off.
+The cut-off gives the largest false-alarm rate not above 5\% in the 20,000 demeaned null markets of \cref{tab:size}.
+\Cref{tab:sapower} applies these cut-offs to the trend markets of \cref{tab:power}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Size-adjusted detection rate: each method's cut-off gives a false-alarm rate of at most 5\%, as close to 5\% as its p-values allow, in the demeaned Gaussian null markets of \cref{tab:size}. Same 10,000 markets per row as \cref{tab:power}. ``Max $t$'' covers the naive test and the proposed one (3a, 3b), whose p-values depend on the data only through the best t-stat. \v{S}id\'ak-$M_{\mathrm{eff}}$ is within 0.002 of this column in every row. The 95\% half-width of a difference from the max-$t$ column is at most 0.010.}
+\label{tab:sapower}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Sizing, $n^*$, $\delta$ & Max $t$ & DSR-246 & DSR-$M_{\mathrm{eff}}$ & RC & SPA & Averaged \\
+\midrule
+dimmer, 20, 2.5 & .650 & .477 & .617 & .619 & .632 & .665 \\
+dimmer, 20, 3.0 & .772 & .566 & .734 & .737 & .755 & .782 \\
+dimmer, 60, 2.5 & .579 & .524 & .584 & .555 & .561 & .598 \\
+dimmer, 60, 3.0 & .678 & .620 & .681 & .657 & .661 & .703 \\
+dimmer, 150, 2.5 & .481 & .489 & .510 & .478 & .473 & .497 \\
+dimmer, 150, 3.0 & .573 & .576 & .596 & .571 & .564 & .589 \\
+\midrule
+switch, 20, 2.5 & .534 & .464 & .513 & .505 & .495 & .567 \\
+switch, 20, 3.0 & .650 & .560 & .620 & .621 & .607 & .682 \\
+switch, 60, 2.5 & .495 & .488 & .506 & .469 & .463 & .521 \\
+switch, 60, 3.0 & .584 & .582 & .606 & .556 & .551 & .614 \\
+switch, 150, 2.5 & .418 & .439 & .449 & .404 & .402 & .438 \\
+switch, 150, 3.0 & .498 & .513 & .529 & .478 & .475 & .515 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:sapower} shows four results.
+First, the naive and the proposed test flag the same markets once their cut-offs are matched.
+Each p-value is a decreasing function of $M$ alone.
+\v{S}id\'ak re-estimates $M_{\mathrm{eff}}$ in each market, so it disagrees on up to 1.5\% of markets, but its power is the same within 0.002.
+The 7--10 point nominal gain over \v{S}id\'ak in \cref{tab:power} is therefore calibration, not better ranking.
+The proposed correction puts the false-alarm rate where it should be.
+Bonferroni is also a function of $M$, but its p-value equals 1 in more than 97\% of null markets.
+No cut-off then reaches 5\%, so it is omitted.
+Second, the maximum keeps an edge over the bootstrap tests after size adjustment.
+It leads RC and SPA by 1--4 points for the switch.
+For the dimmer it leads RC by 2--4 points at $n^* \le 60$ and ties at $n^* = 150$.
+It leads SPA by 1--2 points for the dimmer.
+Third, DSR with $N = M_{\mathrm{eff}}$ is a real alternative.
+It trails the maximum by 2--4 points when the trend is fast ($n^* = 20$).
+It leads by 2--3 points when the trend is slow ($n^* = 150$).
+At $n^* = 60$ the two are within 1 point for the dimmer; for the switch DSR leads by 1--2 points.
+Fourth, the averaged statistic beats the maximum in every row, by 1--3 points.
+
+A practitioner who expects slow trends may therefore prefer DSR with $N = M_{\mathrm{eff}}$.
+The averaged statistic, with its null simulated from the limit field, is another choice.
+The maximum has two other merits.
+Its corrected p-value has a closed form that explains the price of the sweep.
+Unlike the averaged statistic, it tests one named lookback.
+
+\subsection{Cost and transparency}\label{sec:cost}
+
+The closed form costs microseconds per sweep.
+The field simulation costs one eigen-decomposition and a few seconds for $10^6$ draws.
+Its null table depends only on the grid and the sizing, so one table serves every asset, as in \cref{sec:application}.
+The robust form needs one decomposition per sweep, since $\hat\Omega$ depends on the data.
+On 246 lookbacks it takes about 0.1 seconds for $10^4$ draws and 3 seconds for $10^6$.
+The bootstrap costs about $0.3$ CPU-seconds per sweep and asset, almost all of it in resampling.
+It also needs a block-length choice.
+The closed form also explains its answer: the price of a sweep is $L_f$, which a reader can check by hand.

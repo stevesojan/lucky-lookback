@@ -1,0 +1,41 @@
+E4a FALSE-ALARM RATE at nominal 5% (simulated null markets, T=2500, EMA 5-250)
+  gauss           linear naive 0.111  bonferroni 0.000  sidak_meff 0.025  dsr_N 0.012  dsr_meff 0.043  rc 0.036  spa 0.027  ours_formula 0.042  ours_grid 0.042  ours_exact 0.043  averaged 0.044  robust 0.044  (M_eff 5.4)
+  gauss           sign   naive 0.256  bonferroni 0.002  sidak_meff 0.027  dsr_N 0.011  dsr_meff 0.042  rc 0.049  spa 0.065  ours_formula 0.042  ours_grid 0.053  ours_exact 0.047  averaged 0.050  robust 0.049  (M_eff 17.8)
+  garch           linear naive 0.096  bonferroni 0.000  sidak_meff 0.020  dsr_N 0.016  dsr_meff 0.049  rc 0.020  spa 0.014  ours_formula 0.034  ours_grid 0.034  ours_exact 0.034  averaged 0.039  robust 0.037  (M_eff 5.1)
+  garch           sign   naive 0.249  bonferroni 0.002  sidak_meff 0.026  dsr_N 0.013  dsr_meff 0.043  rc 0.045  spa 0.060  ours_formula 0.038  ours_grid 0.049  ours_exact 0.044  averaged 0.050  robust 0.049  (M_eff 16.8)
+  drift           linear naive 0.466  bonferroni 0.033  sidak_meff 0.235  dsr_N 0.115  dsr_meff 0.284  rc 0.344  spa 0.265  ours_formula 0.300  ours_grid 0.300  ours_exact 0.301  averaged 0.253  robust 0.304  (M_eff 5.3)
+  drift           sign   naive 0.625  bonferroni 0.073  sidak_meff 0.230  dsr_N 0.088  dsr_meff 0.222  rc 0.299  spa 0.334  ours_formula 0.280  ours_grid 0.310  ours_exact 0.298  averaged 0.277  robust 0.301  (M_eff 17.7)
+  drift+detrend   linear naive 0.087  bonferroni 0.000  sidak_meff 0.018  dsr_N 0.006  dsr_meff 0.028  rc 0.025  spa 0.019  ours_formula 0.031  ours_grid 0.031  ours_exact 0.031  averaged 0.032  robust 0.032  (M_eff 5.4)
+  drift+detrend   sign   naive 0.216  bonferroni 0.002  sidak_meff 0.019  dsr_N 0.008  dsr_meff 0.028  rc 0.038  spa 0.050  ours_formula 0.032  ours_grid 0.041  ours_exact 0.037  averaged 0.039  robust 0.038  (M_eff 17.8)
+  garch+detrend   linear naive 0.077  bonferroni 0.000  sidak_meff 0.016  dsr_N 0.010  dsr_meff 0.033  rc 0.016  spa 0.009  ours_formula 0.026  ours_grid 0.026  ours_exact 0.027  averaged 0.028  robust 0.029  (M_eff 5.1)
+  garch+detrend   sign   naive 0.216  bonferroni 0.002  sidak_meff 0.023  dsr_N 0.011  dsr_meff 0.036  rc 0.040  spa 0.052  ours_formula 0.033  ours_grid 0.042  ours_exact 0.038  averaged 0.044  robust 0.041  (M_eff 16.8)
+
+E4b DETECTION RATE at nominal 5% (hidden AR(1) trend, detrended)
+  linear n*= 20 delta=2.5 (mean max t 2.31) naive 0.742  bonferroni 0.113  sidak_meff 0.485  dsr_N 0.202  dsr_meff 0.525  rc 0.486  spa 0.475  ours_formula 0.569  ours_grid 0.569  ours_exact 0.571  averaged 0.597  robust 0.573
+  linear n*= 20 delta=3.0 (mean max t 2.70) naive 0.841  bonferroni 0.214  sidak_meff 0.624  dsr_N 0.286  dsr_meff 0.650  rc 0.621  spa 0.611  ours_formula 0.705  ours_grid 0.705  ours_exact 0.706  averaged 0.728  robust 0.707
+  linear n*= 60 delta=2.5 (mean max t 2.13) naive 0.668  bonferroni 0.097  sidak_meff 0.411  dsr_N 0.263  dsr_meff 0.491  rc 0.428  spa 0.398  ours_formula 0.495  ours_grid 0.495  ours_exact 0.497  averaged 0.535  robust 0.498
+  linear n*= 60 delta=3.0 (mean max t 2.43) naive 0.759  bonferroni 0.161  sidak_meff 0.526  dsr_N 0.347  dsr_meff 0.605  rc 0.537  spa 0.509  ours_formula 0.608  ours_grid 0.608  ours_exact 0.610  averaged 0.640  robust 0.609
+  linear n*=150 delta=2.5 (mean max t 1.89) naive 0.576  bonferroni 0.070  sidak_meff 0.336  dsr_N 0.240  dsr_meff 0.425  rc 0.376  spa 0.333  ours_formula 0.408  ours_grid 0.408  ours_exact 0.410  averaged 0.434  robust 0.410
+  linear n*=150 delta=3.0 (mean max t 2.15) naive 0.660  bonferroni 0.118  sidak_meff 0.417  dsr_N 0.312  dsr_meff 0.514  rc 0.463  spa 0.411  ours_formula 0.493  ours_grid 0.493  ours_exact 0.495  averaged 0.524  robust 0.498
+  sign   n*= 20 delta=2.5 (mean max t 2.49) naive 0.819  bonferroni 0.129  sidak_meff 0.384  dsr_N 0.198  dsr_meff 0.414  rc 0.459  spa 0.499  ours_formula 0.456  ours_grid 0.501  ours_exact 0.482  averaged 0.522  robust 0.485
+  sign   n*= 20 delta=3.0 (mean max t 2.80) naive 0.890  bonferroni 0.217  sidak_meff 0.512  dsr_N 0.281  dsr_meff 0.527  rc 0.576  spa 0.611  ours_formula 0.580  ours_grid 0.618  ours_exact 0.603  averaged 0.646  robust 0.605
+  sign   n*= 60 delta=2.5 (mean max t 2.41) naive 0.782  bonferroni 0.124  sidak_meff 0.352  dsr_N 0.230  dsr_meff 0.416  rc 0.425  spa 0.466  ours_formula 0.422  ours_grid 0.461  ours_exact 0.446  averaged 0.481  robust 0.449
+  sign   n*= 60 delta=3.0 (mean max t 2.64) naive 0.840  bonferroni 0.180  sidak_meff 0.445  dsr_N 0.308  dsr_meff 0.514  rc 0.513  spa 0.555  ours_formula 0.512  ours_grid 0.554  ours_exact 0.535  averaged 0.573  robust 0.539
+  sign   n*=150 delta=2.5 (mean max t 2.23) naive 0.711  bonferroni 0.101  sidak_meff 0.293  dsr_N 0.193  dsr_meff 0.361  rc 0.366  spa 0.405  ours_formula 0.356  ours_grid 0.392  ours_exact 0.378  averaged 0.400  robust 0.381
+  sign   n*=150 delta=3.0 (mean max t 2.45) naive 0.782  bonferroni 0.147  sidak_meff 0.368  dsr_N 0.260  dsr_meff 0.437  rc 0.437  spa 0.479  ours_formula 0.427  ours_grid 0.467  ours_exact 0.450  averaged 0.477  robust 0.454
+
+E4c FIELD MODEL (n*=0: null size; else power) at 5%
+  linear n*=  0 delta=0.0: ours 0.050 bonf 0.001 sidak_meff 0.031 dsr_N 0.015 dsr_meff 0.053 (M_eff 5.0)
+  linear n*= 20 delta=2.5: ours 0.738 bonf 0.197 sidak_meff 0.662 dsr_N 0.416 dsr_meff 0.736 (M_eff 5.0)
+  linear n*= 20 delta=3.0: ours 0.869 bonf 0.357 sidak_meff 0.816 dsr_N 0.549 dsr_meff 0.861 (M_eff 5.0)
+  linear n*= 60 delta=2.5: ours 0.739 bonf 0.199 sidak_meff 0.662 dsr_N 0.522 dsr_meff 0.765 (M_eff 5.0)
+  linear n*= 60 delta=3.0: ours 0.869 bonf 0.357 sidak_meff 0.816 dsr_N 0.693 dsr_meff 0.886 (M_eff 5.0)
+  linear n*=150 delta=2.5: ours 0.729 bonf 0.190 sidak_meff 0.652 dsr_N 0.438 dsr_meff 0.733 (M_eff 5.0)
+  linear n*=150 delta=3.0: ours 0.862 bonf 0.349 sidak_meff 0.808 dsr_N 0.584 dsr_meff 0.860 (M_eff 5.0)
+  sign   n*=  0 delta=0.0: ours 0.050 bonf 0.003 sidak_meff 0.028 dsr_N 0.011 dsr_meff 0.040 (M_eff 18.0)
+  sign   n*= 20 delta=2.5: ours 0.620 bonf 0.201 sidak_meff 0.514 dsr_N 0.330 dsr_meff 0.574 (M_eff 18.0)
+  sign   n*= 20 delta=3.0: ours 0.760 bonf 0.332 sidak_meff 0.669 dsr_N 0.454 dsr_meff 0.710 (M_eff 18.0)
+  sign   n*= 60 delta=2.5: ours 0.630 bonf 0.211 sidak_meff 0.525 dsr_N 0.394 dsr_meff 0.624 (M_eff 18.0)
+  sign   n*= 60 delta=3.0: ours 0.773 bonf 0.347 sidak_meff 0.684 dsr_N 0.554 dsr_meff 0.770 (M_eff 18.0)
+  sign   n*=150 delta=2.5: ours 0.601 bonf 0.193 sidak_meff 0.495 dsr_N 0.325 dsr_meff 0.567 (M_eff 18.0)
+  sign   n*=150 delta=3.0: ours 0.746 bonf 0.322 sidak_meff 0.654 dsr_N 0.461 dsr_meff 0.711 (M_eff 18.0)
