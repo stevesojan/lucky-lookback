@@ -38,13 +38,11 @@ Let \cref{ass:trend} hold for the EMA family, and let $f$ be continuous except a
 \end{enumerate}
 \end{theorem}
 
-The result has a simple reading.
-A sweep over lookbacks is a bank of matched filters.
+The result has a simple reading: a sweep over lookbacks is a bank of matched filters.
 A real trend lights up the bank in a bell shape centred on $n^*$.
 The bell is exactly the null correlation curve of \cref{lem:ema}.
 So the best lookback estimates how long trends last: $\hat n \to n^*$ as the trend strengthens.
-This links back to filtering theory.
-For a weak trend the Kalman filter of \cref{ass:trend} is an EMA of returns whose decay tends to $\phi$.
+In terms of filtering theory, for a weak trend the Kalman filter of \cref{ass:trend} is an EMA of returns whose decay tends to $\phi$.
 \citet{muth1960optimal} shows this for $\phi = 1$; for $\phi < 1$ it follows from the ARMA(1,1) form of the returns \citep{harvey1989forecasting}.
 The EMA rule with lookback $n^*$ is therefore the optimal weak-trend predictor, as \citet{bruder2011trend} note for trend filtering.
 

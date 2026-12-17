@@ -41,12 +41,10 @@ The demeaning uses only in-sample data, so it adds no look-ahead.
 
 \subsection{Three steps}\label{sec:steps}
 
-\Cref{alg:recipe} lists the steps.
-Step~3a is a closed form and costs microseconds.
+\Cref{alg:recipe} lists the steps; Step~3a is a closed form and costs microseconds.
 For the switch it under-states the luck by 4--15\% (\cref{tab:accuracy}), so decisions should use Step~3b.
 Step~3b is a Monte Carlo simulation of the Gaussian limit field, built from its closed-form kernel, not from the market.
-This paper calls it the \emph{field simulation}.
-It works on any grid and for any sizing.
+This paper calls it the \emph{field simulation}, and it works on any grid and for any sizing.
 Its p-value is that of the Gaussian limit, up to Monte Carlo error.
 For the data it is asymptotically valid on a fixed grid (\cref{sec:limit}).
 It needs one eigen-decomposition of an $m \times m$ matrix and a few seconds for $10^6$ draws.

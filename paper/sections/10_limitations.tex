@@ -4,21 +4,17 @@ The theory is asymptotic in the sample length, for a grid of lookbacks fixed in 
 It is not a functional limit theorem over a continuum of lookbacks.
 Nor does it cover grids that grow with $T$ (\cref{sec:limit}).
 In finite samples the correction is conservative in the tested models, mainly through the two negative biases of \cref{prop:drift}.
-Both have first-order closed forms, so a recentred t-curve could recover some power.
-This paper does not test that refinement.
+Both have first-order closed forms, so a recentred t-curve could recover some power, but this paper does not test that refinement.
 
-The closed forms assume a constant conditional variance.
-Volatility clustering changes the correlations between lookbacks.
+The closed forms assume a constant conditional variance, whereas volatility clustering changes the correlations between lookbacks.
 The robust calibration of Step~3c removes that assumption, but it gives up the closed form.
 In simulations with one GARCH model the closed-form calibration errs on the safe side.
 That is evidence for one model, not a proof.
 
-Nonlinear sizing uses Gaussian signals.
-Short lookbacks under heavy-tailed returns violate this assumption; the $t_4$ simulations show no harm, but other tail shapes may differ.
-Step~3c does not need the assumption.
+Nonlinear sizing uses Gaussian signals, an assumption that short lookbacks violate under heavy-tailed returns.
+The $t_4$ simulations show no harm, but other tail shapes may differ; Step~3c does not need the assumption.
 
-The switch has no closed-form bound.
-Its continuum formula over-states and its grid-aware formula under-states the luck of practical grids.
+The switch has no closed-form bound: its continuum formula over-states and its grid-aware formula under-states the luck of practical grids.
 The field simulation is cheap and should be the default for switch rules.
 For SMA and LMA rules the continuum formulas use long-lookback kernels; the any-grid bound and the field simulation use the exact ones.
 

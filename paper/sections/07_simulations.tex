@@ -41,10 +41,8 @@ Across six ranges and six smooth curves, the formula lies above the simulation o
 The three exceptions miss the interval by less than 2\%, which Monte Carlo noise explains.
 Steep curves such as $\tanh(10z)$ approach the switch, and the smooth bound becomes loose.
 
-The switch behaves as \cref{thm:switch} predicts.
-The continuum form over-states the luck of the integer grid, more so at high thresholds.
-The grid-aware form under-states it by 4--15\%.
-So for the switch the field simulation of Step~3b is the method of choice; it takes seconds.
+The switch behaves as \cref{thm:switch} predicts: the continuum form over-states the luck of the integer grid, more so at high thresholds.
+The grid-aware form under-states it by 4--15\%, so the field simulation of Step~3b, which takes seconds, is the method of choice for the switch.
 
 \begin{figure}[t]
 \centering
@@ -53,8 +51,7 @@ So for the switch the field simulation of Step~3b is the method of choice; it ta
 \label{fig:grid}
 \end{figure}
 
-\Cref{fig:grid} shows the grid effect directly.
-Testing 5 or 1,000 lookbacks makes almost no difference for the dimmer: $0.061$ against $0.064$.
+\Cref{fig:grid} shows the grid effect directly: testing 5 or 1,000 lookbacks makes almost no difference for the dimmer ($0.061$ against $0.064$).
 For the switch the same change doubles the luck, from $0.080$ to $0.165$.
 A practitioner who refines a switch sweep therefore pays for every extra lookback, while a dimmer sweep is free to refine.
 
@@ -97,13 +94,11 @@ So a momentum backtest needs a much higher bar than its EMA twin.
 
 \subsection{Two-dial sweeps}\label{sec:macdsim}
 
-The MACD test uses fast lookbacks 3--30, slow lookbacks 10--200 in steps of 2, and the common constraint slow $\ge 2\times$ fast.
-This gives 2,363 settings.
+The MACD test uses fast lookbacks 3--30, slow lookbacks 10--200 in steps of 2, and the common constraint slow $\ge 2\times$ fast, which gives 2,363 settings.
 Numerical integration of the closed-form metric gives area $\mathcal L_2 = 0.417$ and boundary length $4.120$, so $\mathcal L_1 = 2.060$.
 The gradient condition of \cref{prop:macd} was checked on a mesh of 1,941 points of this domain.
-The smallest eigenvalue of the metric $g$ is $7.6\times10^{-3}$, against a median of $2.3\times10^{-2}$.
+The metric $g$ is non-degenerate there: its smallest eigenvalue is $7.6\times10^{-3}$, against a median of $2.3\times10^{-2}$.
 The gradient and the Hessian are also jointly non-degenerate: the smallest eigenvalue of their correlation matrix is $6.3\times10^{-4}$.
-The check found no degeneracy of either.
 \Cref{tab:macd} compares \cref{eq:gkf} with $4\times10^5$ simulated fields.
 
 \begin{table}[t]
@@ -128,8 +123,7 @@ The two-dial sweep thus costs little more than the one-dial EMA sweep, because m
 
 \subsection{Finite samples and real-world returns}\label{sec:finite}
 
-The theory is asymptotic in $T$.
-\Cref{tab:finite} checks it on simulated markets with 20,000 paths per setting.
+The theory is asymptotic in $T$, so \cref{tab:finite} checks it on simulated markets with 20,000 paths per setting.
 The return models are Gaussian, Student-$t_4$, and GARCH(1,1) with $t_5$ shocks ($a = 0.08$, $b = 0.90$).
 The ``drift'' model adds a daily Sharpe ratio of $0.05$.
 Each path has a 750-day burn-in before the evaluation window of $T$ days.
@@ -163,8 +157,7 @@ Drift, raw & switch & .369 & .493 & .657 & .842 \\
 \label{fig:finite}
 \end{figure}
 
-\Cref{tab:finite,fig:finite} show three facts.
-First, without drift no false-alarm rate exceeds the theory by more than Monte Carlo error, for any tested model or sample length.
+\Cref{tab:finite,fig:finite} show, first, that without drift no false-alarm rate exceeds the theory by more than Monte Carlo error, for any tested model or sample length.
 This is evidence for these models, not a proof for all return processes.
 Second, the dimmer's conservativeness shrinks as $T$ grows, as the two biases in \cref{prop:drift}(b) and (c) predict.
 At $n = 250$ demeaning lowers the mean dimmer t-stat by $0.43, 0.31, 0.23, 0.15$ for the four sample lengths; \cref{eq:bias} predicts $0.45, 0.32, 0.22, 0.16$. For the switch at $T = 1{,}250$ both equal $0.357$.

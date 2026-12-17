@@ -11,12 +11,11 @@ For sign sizing, simulation of the limit field replaces the closed form.
 In a hidden-trend model, real trends leave a bell-shaped mark on the t-curve, centred on the lookback that matches their persistence.
 This shape gives the most powerful pooled tests in that model and explains when a plateau is evidence.
 
-The practical message has four parts.
-Remove the drift before testing any rule.
-Report the corrected p-value of the best lookback, not the naive one, and use its robust form when volatility clusters.
+The practical message has four parts, and the first is to remove the drift before testing any rule.
+Second, report the corrected p-value of the best lookback, not the naive one, and use its robust form when volatility clusters.
 \Cref{tab:crit} gives the bars for common sweeps.
-Prefer linear sizing when the aim is to detect a trend.
-For sign sizing, trust only results that survive the simulated correction and show a wide plateau.
+Third, prefer linear sizing when the aim is to detect a trend.
+Fourth, for sign sizing, trust only results that survive the simulated correction and show a wide plateau.
 
 On Indian stocks these steps cut apparent switch-rule discoveries by a factor of three to six.
 The rules that survive did not reliably pay after costs in a short out-of-sample window.

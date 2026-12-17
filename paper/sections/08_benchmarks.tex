@@ -13,11 +13,10 @@ Every method receives the same $T \times 246$ matrix of daily profits from an EM
 \item \emph{\v{S}id\'ak with $M_{\mathrm{eff}}$}: $1-(1-\Phibar(M))^{M_{\mathrm{eff}}}$, where $M_{\mathrm{eff}}$ is the effective number of tests of \citet{li2005adjusting}.
 It uses the eigenvalues of the sample correlation matrix of profits.
 \item \emph{Deflated Sharpe Ratio (DSR)} \citep{bailey2014deflated}, with the number of trials $N = 246$ or $N = M_{\mathrm{eff}}$.
-\item \emph{Reality Check (RC)} \citep{white2000reality} and \emph{SPA} \citep{hansen2005test}, with the stationary bootstrap \citep{politis1994stationary}, mean block length 10 and $B = 1{,}000$ resamples. SPA uses the studentised, consistent version.
+\item \emph{Reality Check (RC)} \citep{white2000reality} and \emph{SPA} \citep{hansen2005test}, with the stationary bootstrap \citep{politis1994stationary}, mean block length 10 and $B = 1{,}000$ resamples; SPA uses the studentised, consistent version.
 \item \emph{Proposed}: \cref{alg:recipe} in three forms.
 Step~3a is the closed form: the tube bound for the dimmer and the grid-aware formula for the switch.
-Step~3b is the field simulation.
-Step~3c is the robust form, with $10^4$ draws per sweep.
+Step~3b is the field simulation, and Step~3c is the robust form, with $10^4$ draws per sweep.
 \item \emph{Averaged}: the one-sided exponential average of \cref{sec:plateausim}, with its null distribution simulated from the limit field.
 \end{itemize}
 The Gaussian and GARCH rows below use zero-mean returns as simulated.
@@ -59,8 +58,7 @@ Drift, raw & switch & .625 & .073 & .230 & .088 & .222 & .299 & .334 & .310 & .2
 }
 \end{table}
 
-\Cref{tab:size} shows five results.
-First, the naive test flags 8--11\% of skill-free dimmer sweeps and 22--26\% of switch sweeps.
+\Cref{tab:size} shows, first, that the naive test flags 8--11\% of skill-free dimmer sweeps and 22--26\% of switch sweeps.
 Second, Bonferroni and DSR with $N = 246$ almost never flag anything; they are far too strict.
 Third, in every row without raw drift the field simulation (3b) stays between 0.027 and 0.047.
 The robust form (3c) stays between 0.029 and 0.049, and the Reality Check between 0.016 and 0.049.
@@ -129,8 +127,7 @@ DSR with $N = 246$ loses about half of it.
 The robust form (3c) is within 0.4 points of Step~3b in every row.
 The averaged statistic adds 2--4 points over the maximum in every row, as \cref{thm:trend}(c) suggests.
 
-DSR with $N = M_{\mathrm{eff}}$ is the strongest competitor.
-For the switch Step~3b beats it by 1--8 points.
+DSR with $N = M_{\mathrm{eff}}$ is the strongest competitor, although Step~3b beats it by 1--8 points for the switch.
 For the dimmer Step~3b beats it by about 5 points when the trend is fast ($n^* = 20$).
 The two are within 1 point at $n^* = 60$, and Step~3b trails by 1.5--2 points at $n^* = 150$.
 Its threshold adapts to the spread of Sharpe ratios across lookbacks, which a real trend widens.
@@ -138,8 +135,7 @@ Its threshold adapts to the spread of Sharpe ratios across lookbacks, which a re
 \subsection{Size-adjusted power}\label{sec:sapower}
 
 Nominal power mixes two things: how well a test ranks markets, and how close its false-alarm rate is to 5\%.
-Size-adjusted power removes the second.
-Each method gets its own p-value cut-off.
+Size-adjusted power removes the second by giving each method its own p-value cut-off.
 The cut-off gives the largest false-alarm rate not above 5\% in the 20,000 demeaned null markets of \cref{tab:size}.
 \Cref{tab:sapower} applies these cut-offs to the trend markets of \cref{tab:power}.
 
@@ -170,8 +166,7 @@ switch, 150, 3.0 & .498 & .513 & .529 & .478 & .475 & .515 \\
 \end{tabular}
 \end{table}
 
-\Cref{tab:sapower} shows four results.
-First, the naive and the proposed test flag the same markets once their cut-offs are matched.
+\Cref{tab:sapower} shows, first, that the naive and the proposed test flag the same markets once their cut-offs are matched.
 Each p-value is a decreasing function of $M$ alone.
 \v{S}id\'ak re-estimates $M_{\mathrm{eff}}$ in each market, so it disagrees on up to 1.5\% of markets, but its power is the same within 0.002.
 The 7--10 point nominal gain over \v{S}id\'ak in \cref{tab:power} is therefore calibration, not better ranking.
@@ -190,17 +185,13 @@ Fourth, the averaged statistic beats the maximum in every row, by 1--3 points.
 
 A practitioner who expects slow trends may therefore prefer DSR with $N = M_{\mathrm{eff}}$.
 The averaged statistic, with its null simulated from the limit field, is another choice.
-The maximum has two other merits.
-Its corrected p-value has a closed form that explains the price of the sweep.
-Unlike the averaged statistic, it tests one named lookback.
+The maximum has two other merits: its closed form explains the price of the sweep, and, unlike the averaged statistic, it tests one named lookback.
 
 \subsection{Cost and transparency}\label{sec:cost}
 
-The closed form costs microseconds per sweep.
-The field simulation costs one eigen-decomposition and a few seconds for $10^6$ draws.
+The closed form costs microseconds per sweep, and the field simulation costs one eigen-decomposition and a few seconds for $10^6$ draws.
 Its null table depends only on the grid and the sizing, so one table serves every asset, as in \cref{sec:application}.
 The robust form needs one decomposition per sweep, since $\hat\Omega$ depends on the data.
 On 246 lookbacks it takes about 0.1 seconds for $10^4$ draws and 3 seconds for $10^6$.
-The bootstrap costs about $0.3$ CPU-seconds per sweep and asset, almost all of it in resampling.
-It also needs a block-length choice.
+The bootstrap costs about $0.3$ CPU-seconds per sweep and asset, almost all of it in resampling, and it needs a block-length choice.
 The closed form also explains its answer: the price of a sweep is $L_f$, which a reader can check by hand.

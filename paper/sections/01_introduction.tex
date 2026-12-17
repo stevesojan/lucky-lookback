@@ -3,12 +3,10 @@
 A trader backtests a moving-average trend rule on the NIFTY~50.
 The rule goes fully long or fully short and needs one setting, the lookback.
 The trader tries every lookback from 5 to 250 days.
-A 10-day lookback works best, with a t-statistic of 1.86.
-The one-sided p-value is $0.032$.
+A 10-day lookback works best, with a t-statistic of 1.86 and a one-sided p-value of $0.032$.
 Is the trend real?
 
-It is probably not.
-The best of 246 lookbacks looks good even when no lookback has any skill, because it is the luckiest of many tries.
+Probably not: the best of 246 lookbacks looks good even when none has any skill, because it is the luckiest of many tries.
 \Cref{sec:indices} shows that the corrected p-value of this example is $0.19$.
 The difficulty is that the tries are not independent.
 A 20-day and a 21-day rule hold nearly the same positions.
@@ -17,12 +15,10 @@ How many, exactly, is the question this paper answers.
 
 \subsection{Why it matters}
 
-Parameter sweeps are the daily routine of systematic trading.
-They also produce false discoveries at scale.
+Parameter sweeps are the daily routine of systematic trading, and they produce false discoveries at scale.
 \citet{bailey2014pseudo} show that a researcher who tries enough settings will find an impressive backtest in pure noise.
 \citet{harvey2016cross} argue that much of the published evidence on return predictors does not survive a correction for multiple tests.
-The cost is not only academic.
-Over-fitted backtests steer savings into strategies that do not work.
+The cost is not only academic, because over-fitted backtests steer savings into strategies that do not work.
 
 The problem is acute for Indian retail traders.
 The Securities and Exchange Board of India studied individual traders in equity futures and options.
@@ -88,10 +84,8 @@ The paper makes five contributions.
 \end{enumerate}
 
 The paper is organised as follows.
-\Cref{sec:related} reviews related work.
-\Cref{sec:setup} sets up the problem and \cref{sec:theory} prices a sweep.
+\Cref{sec:related} reviews related work, \cref{sec:setup} sets up the problem and \cref{sec:theory} prices a sweep.
 \Cref{sec:alternative} studies real trends and plateaus, and \cref{sec:recipe} gives the recipe.
 \Cref{sec:simulations,sec:benchmarks,sec:application} report simulations, benchmarks and the application.
-\Cref{sec:limitations} discusses limitations and \cref{sec:conclusion} concludes.
-Proofs are in \cref{app:proofs}.
+\Cref{sec:limitations} discusses limitations, \cref{sec:conclusion} concludes and \cref{app:proofs} gives the proofs.
 The code and all results are public at \url{https://github.com/stevesojan/lucky-lookback} (\cref{app:repro}).

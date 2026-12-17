@@ -4,8 +4,7 @@ This appendix gives the approximation used in Step~3a of \cref{alg:recipe} for t
 It is the Poisson clumping heuristic \citep{aldous1989probability} combined with the local random-walk limit of \cref{prop:plateau}(b).
 
 Let the grid be $x_1 < \dots < x_m$ in $x = \ln n$, and let the kernel satisfy $1 - r(\Delta) \approx C|\Delta|$ with $C = 2c_w/\pi$.
-High exceedances come in clumps.
-Count a \emph{clump start} at grid point $i$ when $Z(x_i) \ge u$ and $Z(x_j) < u$ for the grid points $j < i$ of the same clump.
+High exceedances come in clumps, so count a \emph{clump start} at grid point $i$ when $Z(x_i) \ge u$ and $Z(x_j) < u$ for the grid points $j < i$ of the same clump.
 The probability of a lucky maximum is then $P \approx 1 - e^{-\lambda}$, with $\lambda$ the expected number of clump starts.
 
 The first grid point always starts a clump when it exceeds $u$, which contributes $\Phibar(u)$.

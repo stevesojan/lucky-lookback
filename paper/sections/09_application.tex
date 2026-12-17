@@ -27,11 +27,9 @@ The sweep covers EMA lookbacks 5--250 with dimmer and switch sizing, as two sepa
 
 The best in-sample lookback is then traded out-of-sample at costs of 10 and 20 basis points per unit of turnover.
 A position set at the close of day $t$ earns the close-to-close return of day $t+1$.
-So the base case trades at the close.
-A one-day execution lag is reported as a check.
+So the base case trades at the close, and a one-day execution lag is reported as a check.
 Short positions are assumed available at the same cost.
-In India this needs futures or stock lending.
-Both cost more and do not cover every stock, so the net results flatter the rules.
+In India this needs futures or stock lending, which cost more and do not cover every stock, so the net results flatter the rules.
 Two kinds of out-of-sample result are reported.
 The \emph{timing t} uses demeaned returns and measures predictability beyond the in-sample mean.
 Gross and net Sharpe ratios use the original returns, so they measure what an investor would have earned, drift included.
@@ -88,16 +86,13 @@ Sensex, switch & $0.61$ & $0.27$ & $-0.38$ & $-1.01$ & $0.20$ & $-0.44$ & $-1.07
 \end{figure}
 
 \Cref{tab:indices,fig:indices} tell two different stories.
-The NIFTY~50 switch peaks at $n = 10$ with $t = 1.86$.
-The naive p-value is $0.032$, which most backtests would report as significant.
+The NIFTY~50 switch peaks at $n = 10$ with $t = 1.86$ and a naive p-value of $0.032$, which most backtests would report as significant.
 The corrected p-value is $0.19$: luck explains this peak.
 The bootstrap tests agree (0.13--0.15), and so does the robust calibration (0.18).
 
-The Sensex switch is different.
-Its t-curve stays above 3.1 for every lookback from 5 to 30 and peaks at $n = 11$ with $t = 3.90$.
+The Sensex switch is different: its t-curve stays above 3.1 for every lookback from 5 to 30 and peaks at $n = 11$ with $t = 3.90$.
 Every method except DSR with $N = 246$ rejects luck at $p \le 0.016$; that DSR's fixed trial count over-penalises.
-Its plateau is $21.8$ times wide.
-Among lucky switch sweeps with a best $t \ge 2$, only 0.3\% have a plateau that wide.
+Its plateau is $21.8$ times wide, and only 0.3\% of lucky switch sweeps with a best $t \ge 2$ have a plateau that wide.
 The dimmer curve of the same index stays below 1.
 \Cref{prop:plateau,thm:trend} give one reading of this contrast: the effect is about the direction of short-term moves, not their size.
 
@@ -150,22 +145,19 @@ The robust calibration gives the same switch share and 6.8\% for the dimmer.
 At a 10\% false discovery rate, the naive switch analysis reports 33 discoveries; the corrected analysis reports 6.
 
 These counts need care, because stocks share market and sector shocks and their p-values are dependent.
-The BH step controls the false discovery rate under independence or positive regression dependence \citep{benjamini2001control}.
-This paper does not verify that condition.
+The BH step controls the false discovery rate under independence or positive regression dependence \citep{benjamini2001control}, a condition this paper does not verify.
 The BY step holds under any dependence but is more conservative.
 With BY the naive switch analysis keeps 12 discoveries and the corrected one keeps 1.
 Pooling dimmer and switch into one family of 324 tests leaves 8 corrected BH discoveries against 26 naive ones.
 With BY the counts are 3 and 11.
 The correction covers the lookback sweep only, not other research choices such as the rule family, the sample split or the universe.
 
-\Cref{fig:pvalues} shows the corrected p-values.
-For the switch they pile up mildly near zero, which hints at a small number of real effects.
-For the dimmer they pile up near one.
+In \cref{fig:pvalues} the corrected p-values of the switch pile up mildly near zero, which hints at a small number of real effects.
+Those of the dimmer pile up near one.
 Many dimmer t-curves are negative: short-horizon mean reversion, not trend, dominates these stocks in-sample.
 The best dimmer lookback is the shortest one, $n = 5$, for 35\% of stocks.
 
-Out-of-sample results confirm the warning.
-The in-sample best t-stat barely ranks the out-of-sample net Sharpe ratio.
+Out-of-sample results confirm the warning: the in-sample best t-stat barely ranks the out-of-sample net Sharpe ratio.
 Their rank correlation is $+0.04$ for the dimmer and $+0.09$ for the switch.
 Switch rules flagged by the correction earn a mean net Sharpe ratio of $-0.07$, against $-0.18$ for the rest.
 With a one-day lag the flagged group earns $-0.26$, no better than the rest ($-0.17$).

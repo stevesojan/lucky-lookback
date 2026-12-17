@@ -29,7 +29,7 @@ Dividing by $\E f(Z)^2$ gives $R_f(\rho)$ with $c_k = a_k^2/\sum_j a_j^2 \ge 0$ 
 For $f = \sgn$, $\E[\sgn S\,\sgn S'] = 4P(S>0,S'>0) - 1 = (2/\pi)\arcsin\rho$ \citep{sheppard1899application}. \qed
 
 \begin{remark}
-In practice $\sigma_s(n)$ is estimated. The dimmer and the switch are invariant to this scale. For other curves the limit is unchanged when $f$ is continuously differentiable with $\E[Zf'(Z)]^2 < \infty$ and the scale estimate is $\sqrt T$-consistent.
+In practice $\sigma_s(n)$ is estimated, but the dimmer and the switch are invariant to this scale. For other curves the limit is unchanged when $f$ is continuously differentiable with $\E[Zf'(Z)]^2 < \infty$ and the scale estimate is $\sqrt T$-consistent.
 The error term is then $(\sigma/\hat\sigma - 1)\,T^{-1/2}\sum_t S_t f'(S_t)\, r_{t+1} = O_p(T^{-1/2})$.
 \end{remark}
 
@@ -197,8 +197,7 @@ Here $\rho_0 = \Phibar$, $\rho_1(u) = e^{-u^2/2}/(2\pi)$ and $\rho_2(u) = u\,e^{
 The Lipschitz--Killing curvatures in the metric $g$ are $\mathcal L_0 = \chi(D) = 1$, $\mathcal L_1 = $ half the boundary length and $\mathcal L_2 = $ the area.
 \citet{taylor2005validity} show that the difference between $P(\max_D Z \ge u)$ and this expectation is $o(e^{-\alpha u^2/2})$ for some $\alpha > 1$.
 Their conditions are a $C^2$ field, convex support cones at every point of $D$, a regular gradient, and correlation one only on the diagonal.
-A convex polygon has convex support cones.
-Correlation one occurs only on the diagonal because distinct MACD settings have non-proportional weights.
+A convex polygon has convex support cones, and correlation one occurs only on the diagonal because distinct MACD settings have non-proportional weights.
 The gradient condition is an assumption of the proposition.
 \Cref{sec:macdsim} checks it numerically on a common domain (\texttt{verification/macd\_nondegeneracy.py}).
 There the metric $g$ is positive definite, and the gradient and Hessian are jointly non-degenerate.

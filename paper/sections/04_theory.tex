@@ -13,12 +13,10 @@ For a sizing curve $f$ define the \emph{roughness factor}
 with $c_k$ from \cref{eq:mehler}.
 It is the slope of $R_f$ at $\rho = 1$.
 For curves with a square-integrable derivative it has a direct form: $\kappa_f = \E f'(Z)^2/\E f(Z)^2$.
-The dimmer has $\kappa_f = 1$.
-\Cref{tab:sizing} lists other curves.
+The dimmer has $\kappa_f = 1$, and \cref{tab:sizing} lists other curves.
 
 \begin{theorem}[Smooth sizing]\label{thm:smooth}
-Let \cref{ass:null,ass:gauss} hold.
-Let the family have a stationary kernel in $x$ with $\rho(\Delta) = 1 - c^2\Delta^2/2 + o(\Delta^2)$ as $\Delta \to 0$, $\rho(\Delta) \ge 0$, and $\rho(\Delta) < 1$ for $\Delta \neq 0$.
+Let \cref{ass:null,ass:gauss} hold, and let the family have a stationary kernel in $x$ with $\rho(\Delta) = 1 - c^2\Delta^2/2 + o(\Delta^2)$ as $\Delta \to 0$, $\rho(\Delta) \ge 0$, and $\rho(\Delta) < 1$ for $\Delta \neq 0$.
 Let $f$ be non-constant with $\E f(Z)^2 < \infty$.
 \begin{enumerate}[label=(\alph*)]
 \item The field $Z_f$ is stationary in $x$ with covariance $r_f(\Delta) = R_f(\rho(\Delta))$, and
@@ -36,8 +34,7 @@ Let $f$ be non-constant with $\E f(Z)^2 < \infty$.
 For the dimmer, \cref{ass:null} alone suffices, because \cref{prop:limit}(a) needs no Gaussian signals.
 The bound \cref{eq:tube} is the Rice upcrossing bound of \citet{davies1977hypothesis}.
 It is also the one-dimensional tube formula \citep{hotelling1939tubes,naiman1986conservative,sun1994simultaneous}.
-The number $L_f$ is the length of the curve $x \mapsto Z_f(x)$ in the metric of its own correlations.
-This paper calls $L_f$ the \emph{sweep length}.
+The number $L_f$, called the \emph{sweep length} in this paper, is the length of the curve $x \mapsto Z_f(x)$ in the metric of its own correlations.
 For the EMA dimmer it takes the simple form
 \begin{equation}\label{eq:loglaw}
   L = \tfrac12 \ln(\nmax/\nmin).
@@ -45,19 +42,15 @@ For the EMA dimmer it takes the simple form
 A sweep over 5--250 days has $L = 1.956$.
 The price of a sweep therefore grows with the logarithm of its range, not with the number of lookbacks tried.
 Doubling the range adds $0.35$ to $L$; adding lookbacks inside the range adds nothing.
-\citet{siegmund1995testing} report the same logarithmic scaling for searches over the width of a smoothing kernel.
-\Cref{eq:loglaw} is its time-series analogue.
+\citet{siegmund1995testing} report the same logarithmic scaling for searches over the width of a smoothing kernel, and \cref{eq:loglaw} is its time-series analogue.
 
 For the dimmer the statistic and its limit process are those of the sup-LM test of \citet{andrews1996testing}.
 The bound is then Davies' bound for their kernel, and \cref{eq:loglaw} is a reparametrisation that makes it explicit: $\int \dd \pi/(1-\pi^2) = \artanh \pi$ and $\artanh\beta_n = \tfrac12\ln n$.
 The reparametrisation matters in practice, because it covers long lookbacks where $\beta_n \to 1$; Andrews and Ploberger tabulate only lookbacks up to 9 days.
-The new parts of \cref{thm:smooth} are two.
-It covers every sizing curve through the single factor $\sqrt{\kappa_f}$.
-It also states a bound that holds on any grid.
+\Cref{thm:smooth} adds two new parts: it covers every sizing curve through the single factor $\sqrt{\kappa_f}$, and it states a bound that holds on any grid.
 In the limit, therefore, it never under-states the luck of a sweep.
 
-The continuum bound needs a stationary kernel.
-A cruder bound needs nothing at all.
+The continuum bound needs a stationary kernel, but a cruder bound needs nothing at all.
 
 \begin{corollary}[A bound for any grid]\label{cor:grid}
 Let $\N = \{n_1 < \dots < n_m\}$ be a finite grid.
@@ -102,7 +95,7 @@ Let $f$ satisfy $\E f(Z) = 0$ and $0 < \E f(Z)^2 < \infty$.
 \begin{equation}\label{eq:slepian}
   P\Bigl(\max_{n\in\N} Z_{\mathrm{lin}}(n) \ge u\Bigr) \;\le\; P\Bigl(\max_{n\in\N} Z_f(n) \ge u\Bigr).
 \end{equation}
-\item $\kappa_f \ge 1$, with equality only if $f$ is linear. Hence $L_f \ge L$.
+\item $\kappa_f \ge 1$, with equality only if $f$ is linear; hence $L_f \ge L$.
 \end{enumerate}
 \end{theorem}
 
@@ -169,8 +162,7 @@ That approximation under-states the switch's luck at practical thresholds, so de
 
 \Cref{eq:pickands} is Pickands' theorem with index $\alpha = 1$ \citep{pickands1969upcrossing}.
 Part (d) applies the dense-grid version of Pickands' lemma \citep{husler1990extreme,piterbarg1996asymptotic,piterbarg2004discrete}.
-Its constant is the discrete Pickands constant, whose closed form for $\alpha = 1$ is known \citep{siegmund1985sequential,kabluchko2014limiting,debicki2015queues}.
-\Cref{app:proofs} gives a short derivation.
+Its constant is the discrete Pickands constant, whose closed form for $\alpha = 1$ is known \citep{siegmund1985sequential,kabluchko2014limiting,debicki2015queues}; \cref{app:proofs} gives a short derivation.
 
 \subsection{How many independent tries is a sweep?}\label{sec:neff}
 
@@ -198,8 +190,8 @@ These facts explain why the Deflated Sharpe Ratio with $N = 246$ is far too stri
 
 \subsection{Two-dial sweeps}\label{sec:macd}
 
-Many rules have two lookbacks.
-The moving-average convergence--divergence (MACD) rule compares a fast EMA with a slow EMA: $\mathrm{EMA}_t(n_f) - \mathrm{EMA}_t(n_s)$ with $n_f < n_s$.
+Many rules have two lookbacks, such as the moving-average convergence--divergence (MACD) rule.
+It compares a fast EMA with a slow EMA: $\mathrm{EMA}_t(n_f) - \mathrm{EMA}_t(n_s)$ with $n_f < n_s$.
 Its return weights are $\theta_j = \beta_{s}^{j+1} - \beta_{f}^{j+1} > 0$.
 With $g(a,b) = ab/(1-ab)$, the inner product of two settings is
 \begin{equation}\label{eq:macd}
@@ -208,8 +200,7 @@ With $g(a,b) = ab/(1-ab)$, the inner product of two settings is
 so the null kernel is again in closed form.
 
 \begin{proposition}[Two-dial sweeps]\label{prop:macd}
-Let \cref{ass:null} hold.
-Let $D$ be a compact convex polygon of settings in the coordinates $(\ln n_f, \ln n_s)$ that stays away from the diagonal $n_f = n_s$.
+Let \cref{ass:null} hold, and let $D$ be a compact convex polygon of settings in the coordinates $(\ln n_f, \ln n_s)$ that stays away from the diagonal $n_f = n_s$.
 Let $Z$ be the dimmer null field on $D$.
 Assume that its gradient satisfies the regularity conditions of \citet[Assumption~2.1]{taylor2005validity}; in particular, the metric $g$ below is positive definite on $D$.
 Then $Z$ is smooth, and as $u \to \infty$
@@ -221,8 +212,7 @@ Here $\mathcal L_2$ is the area of $D$ and $\mathcal L_1$ is half its boundary l
 \end{proposition}
 
 The right side of \cref{eq:gkf} is the expected Euler characteristic of the set where $Z \ge u$ \citep{adler2007random}.
-Its accuracy is the result of \citet{taylor2005validity}.
-Convex polygons meet their conditions on the domain.
+Its accuracy is the result of \citet{taylor2005validity}, and convex polygons meet their conditions on the domain.
 The MACD kernel meets their condition that correlation one occurs only on the diagonal.
 The gradient condition is the one assumption that needs checking; \cref{sec:macdsim} checks it numerically for a common MACD domain.
 For a non-convex domain the first term becomes $\chi(D)\,\Phibar(u)$ and local convexity must be checked.

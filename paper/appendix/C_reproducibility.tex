@@ -43,7 +43,6 @@ Script & Content & Section & Time \\
 Index data come from Yahoo Finance (tickers \texttt{\^{}NSEI} and \texttt{\^{}BSESN}).
 Stock data are Yahoo Finance daily closes of the current NIFTY~200 members, adjusted for splits and dividends.
 They were downloaded with the \texttt{yfinance} package in October 2026, using the constituent file of NSE Indices at that date.
-The script \texttt{experiments/download\_data.py} downloads both data sets again and removes the holiday dates of \cref{sec:data}.
-The prices are not redistributed.
+The prices are not redistributed, but the script \texttt{experiments/download\_data.py} downloads both data sets again and removes the holiday dates of \cref{sec:data}.
 The file \texttt{results/E6\_manifest.csv} lists every series used, with its first and last close, number of closes, in-sample dates and largest gap.
 A fresh download can differ slightly, because Yahoo revises its dividend adjustments.
